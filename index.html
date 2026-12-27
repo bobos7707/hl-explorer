@@ -627,15 +627,7 @@ Object.keys(T10_FIELDS).forEach(id=>{const el=$(id);if(el)el.addEventListener('i
 /* 2026-12-26 카리나: 세팅 패널 접기/펴기 — 디폴트 접힘(사용자 지시), 현재 적용값(tStatus)은 접힌 상태에서도 표시 */
 $('tToggle').onclick=()=>{const open=$('tBody').style.display==='none';$('tBody').style.display=open?'flex':'none';$('tPreview').style.display=open?'':'none';$('tDesc').style.display=open?'':'none';$('tArrow').textContent=open?'▼':'▶';if(open)t10Preview()};
 $('tReset').onclick=()=>{t10Fill(T10_DEFAULTS);t10Preview()};
-$('tApply').onclick=async()=>{const cfg=t10Read();
- if(!confirm('이 세팅을 실제 섀도우 선정에 적용하고 즉시 재선정할까요?\n'+JSON.stringify(cfg)))return;
- $('tApplyMsg').textContent='적용 요청 중…';
- try{const r=await fetch(T10_API+'/api/top10-apply',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(cfg)});
-  const d=await r.json();$('tApplyMsg').textContent=d.msg||('HTTP '+r.status);
-  if(d.ok){T10_CFG=cfg;const iv=setInterval(async()=>{try{const s=await(await fetch(T10_API+'/api/top10-config')).json();
-   $('tApplyMsg').textContent=s.apply.msg;if(!s.apply.running){clearInterval(iv);renderTop10()}}catch(e){clearInterval(iv)}},15000)}
- }catch(e){$('tApplyMsg').textContent='적용 API 연결 실패 (8541 서버 확인)'}};
-t10Load();
+$('tApply').onclick=()=>{}; /* 공개본 읽기 전용 */t10Load();
 setInterval(async()=>{try{const d=await(await fetch(T10_API+'/api/top10-config')).json();T10_CFG={...T10_DEFAULTS,...d.cfg};T10_APPLY=d.apply||T10_APPLY;
  if(d.apply&&d.apply.msg)$('tApplyMsg').textContent=d.apply.msg;t10Status()}catch(e){}},15000);
 
