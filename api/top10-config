@@ -1,0 +1,1 @@
+{"cfg": {"min_n": 30, "last_days": 3, "min_w30": 10, "refresh_n": 80, "top_n": 15, "w_ret": 1.5, "w_win": 1.0, "w_act": 0.5, "w_upnl": 1.0, "min_upnl_ratio": -20.0, "manip_win_min": 70.0}, "apply": {"running": false, "msg": ""}}
