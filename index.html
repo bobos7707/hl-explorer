@@ -166,10 +166,10 @@ tr.total-row td,tr.exist-total td{background:color-mix(in srgb,var(--acc,#0052cc
 tr.total-row .sub,tr.exist-total .sub{display:block;color:var(--mut);font-size:11px;font-weight:600}
 </style></head><body><div class="topbar"><div class="topbar-in"><span class="bobos-logo"><span class="bobos-big"><span class="bobos-grad">BOBOS</span><span class="bobos-slash">/</span></span><span class="bobos-under"><span class="bobos-line"></span><span class="bobos-sys2">SYSTEMS</span></span></span><span class="sp"></span><a href="https://bobos7707.github.io/bobos-hub/">BOBOS Hub</a><span class="theme-seg" role="group" aria-label="화면 모드"><button type="button" data-theme-btn="light">라이트</button><button type="button" data-theme-btn="dark">다크</button><button type="button" data-theme-btn="system">시스템</button></span></div></div><div class="wrap">
 <section class="hero"><div class="eyebrow">HYPERLIQUID · WALLET EXPLORER</div><h1>하리 지갑 탐색기</h1>
-<div class="sub">하이퍼리퀴드 리더보드 스크리닝 후보를 우리 판정 기준(건당 수익률·앞/뒤 절반·보유시간·승률)으로 필터링 · 2026-12-22 스크리닝 · 과거 성적으로 고른 생존자 편향 있음, 전방 섀도우 검증 전 실매매 근거 아님 · 후보 데이터 최종 업데이트 2026-12-30 01:43 (4시간마다 자동 갱신) · 최근거래·승률 1/7/14/30일도 같은 회차 수집 기준 — 최근거래는 마지막 체결 시점과 최근 7일 체결 건수, 승률은 청산 체결 기준이고 괄호는 청산 건수, 총이익은 건당 $100 고정</div><div class="updated">최종 업데이트 <b>2026-12-30 01:43</b> · 장부 2026-12-30 02:07 · 공개 스냅샷 · 자동 갱신</div></section>
+<div class="sub">하이퍼리퀴드 리더보드 스크리닝 후보를 우리 판정 기준(건당 수익률·앞/뒤 절반·보유시간·승률)으로 필터링 · 2026-12-22 스크리닝 · 과거 성적으로 고른 생존자 편향 있음, 전방 섀도우 검증 전 실매매 근거 아님 · 후보 데이터 최종 업데이트 2026-12-30 01:43 (4시간마다 자동 갱신) · 최근거래·승률 1/7/14/30일도 같은 회차 수집 기준 — 최근거래는 마지막 체결 시점과 최근 7일 체결 건수, 승률은 청산 체결 기준이고 괄호는 청산 건수, 총이익은 건당 $100 고정</div><div class="updated">최종 업데이트 <b>2026-12-30 02:33</b> · 장부 2026-12-30 02:34 · 공개 스냅샷 · 자동 갱신</div></section>
 <div class="note"><b>2026-12-23 추가 조사</b><br>통과 29개를 모두 체결까지 확인했습니다. 추적 후보 12개, 보류 10개, 제외 의견 7개입니다. 추적 장부에는 그중 7개를 담았습니다. 표본 부족으로 미통과였던 스윙 지갑 13개도 체결로 다시 계산해 3개를 더 담았습니다(장부 총 10개). 의견은 통과 기준과 별개이고, 가상 추적을 해볼 만하다는 뜻이지 실매매 근거가 아닙니다.</div>
 <div class="kpis" id="kpis"></div>
-<div class="tabs"><button id="tabCand">스크리닝 후보</button><button id="tabExist">기존 18개</button><button id="tabLive">추적 장부</button><button id="tabTop10" class="on">🏆 TOP10 섀도우</button> <!-- 2026-12-28 카리나: 새로고침 기본 탭 TOP10 --><button id="tabPassAll">🟢 통과 전체 섀도우</button><button id="tabProp">🧪 제안 필터</button></div>
+<div class="tabs"><button id="tabCand">스크리닝 후보</button><button id="tabExist">기존 18개</button><button id="tabLive">추적 장부</button><button id="tabTop10" class="on">🏆 TOP10 섀도우</button> <!-- 2026-12-28 카리나: 새로고침 기본 탭 TOP10 --><button id="tabPassAll">🟢 통과 전체 섀도우</button><button id="tabProp">🧪 제안 필터</button><span style="margin-left:auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap"><label style="color:var(--mut);font-size:12px" title="지갑 닉네임 표시 방식: 유형(속도+방향+배지)으로 만든 닉네임을 주소와 함께/닉네임만/주소만 중 선택. 선택은 이 브라우저에 저장됩니다">닉네임 <select id="nickMode" title="닉네임 표시 방식 선택 (저장됨)"><option value="both">닉네임+주소</option><option value="nick">닉네임만</option><option value="addr">주소만</option></select></label><button id="btnRefresh" type="button" title="현재 탭 데이터를 다시 불러옵니다 (섀도우 탭은 장부 JSON 재조회, 후보 탭은 페이지 새로고침 후 탭 유지)">🔄 새로고침</button></span></div>
 <div class="filters" id="filters">
 <label>티어 <select id="fTier"><option value="">전체</option><option value="swing">스윙</option><option value="scalper">스캘퍼</option></select></label>
 <label>의견 <select id="fOp"><option value="">전체</option><option value="track">추적 후보</option><option value="hold">보류</option><option value="drop">제외 의견</option><option value="top10">🏆 TOP10</option><option value="exist">🐋 기존 18개</option></select></label>
@@ -317,7 +317,7 @@ let TOP10_RANK=new Map();
 let TOP10_SCORE=new Map(); /* 2026-12-26 카리나: 스크리닝 점수 열용 표시점수 */
 const top10Badge=(addr,pre=' ')=>{const r=addr&&TOP10_RANK.get(addr.toLowerCase());return r?`${pre}<span class="top10b" title="TOP10 섀도우 ${r}위 지갑">🏆 TOP10 #${r}</span>`:''};
 async function loadTop10(){
- try{const r=await fetch('top10_shadow.json',{cache:'no-store'});if(!r.ok)return;const d=await r.json();
+ try{const r=await fetch('top10_shadow.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const d=await r.json();
   const m=new Map((d.wallets||[]).filter(w=>!w.exited).map((w,i)=>[w.addr.toLowerCase(),i+1]));
   TOP10_SCORE=new Map((d.wallets||[]).filter(w=>w.score!=null).map(w=>[w.addr.toLowerCase(),1000-w.score]));
   const changed=m.size!==TOP10_RANK.size||[...m].some(([k,v])=>TOP10_RANK.get(k)!==v);
@@ -356,6 +356,63 @@ const short=a=>a?a.slice(0,6)+"…"+a.slice(-4):"";
 const fmtAgo=t=>{const m=Math.max(0,Math.round((ACTIVITY_ASOF-t)/60000));return m<1?"방금":m<60?m+"분 전":m<1440?Math.round(m/60)+"시간 전":Math.round(m/1440)+"일 전"};
 const fmtAct=x=>!x.act?'<span class="actcell">–</span>':!x.act.last?'<span class="actcell">체결 기록 없음</span>':'<span class="actcell"><b>'+fmtAgo(x.act.last)+'</b><small>최근 7일 '+fmtN(x.act.d7||0)+'건 체결</small></span>';
 const fmtWinD=(x,d)=>{if(!x.act)return '<span style="color:var(--mut)">–</span>';const w=x.act["w"+d]||[0,0];if(!w[1])return '<span style="color:var(--mut)" title="'+d+'일 청산 없음">–</span>';const r=Math.round(w[0]/w[1]*100);return '<span title="'+d+'일 청산 '+w[1]+'건 중 '+w[0]+'건 이익"><b class="'+(r>=70?'pos':r<50?'neg':'')+'">'+r+'%</b> <small style="color:var(--mut);font-size:10px">'+fmtN(w[1])+'건</small></span>'};
+
+/* 2026-12-30 카리나: 지갑 유형 닉네임 + 표시 옵션 + 수동 새로고침 (사용자 지시).
+   왜: 통과 지갑을 주소만으로 구분하기 어려워 보유시간(속도)+롱/숏 비중(방향)+보조 배지로
+   바로 유형을 읽게 한다. 선정·필터·장부는 무변경, 표시만 추가. 데이터 없는 지갑은 기존 표기 유지.
+   규칙: 속도 hold_median_h ≥72 🐢장기스윙 / 12~72 🌊스윙 / 1~12 ⚡스캘퍼 / <1 💨초단타.
+   방향 long_n/(long_n+short_n) ≥65% 롱파 / ≤35% 숏파 / 그 외 양방향.
+   보조 배지 우선순위(최대 2개, ⚠️ 항상 포함): ⚠️제외주의(미실현 -20% 아래+30일승률 70%↑, 기존 제외 판정과 동일)
+   > 🎯고승률(승률≥80) > 💥한방형(승률<50) > 🐋고래(계좌≥$500k) > 📌종목집중(top_coins 1위 건수/청산건수≥40%).
+   섀도우 JSON엔 보유시간·롱숏이 없어 addr로 DATA.cand를 조인한다. 스타일은 인라인(8541 첫 style 블록 교체 대비). */
+const CANDMAP=new Map(DATA.cand.map(x=>[(x.addr||'').toLowerCase(),x]));
+let NICK_MODE='both';
+try{const _nm=localStorage.getItem('hl-explorer-nickname-mode');if(['both','nick','addr'].includes(_nm))NICK_MODE=_nm}catch(e){}
+const escHtml=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function nickOf(c){
+ if(!c||c.hold_median_h==null)return null;
+ const ln=c.long_n||0,sn=c.short_n||0;if(ln+sn<=0)return null;
+ const h=c.hold_median_h;
+ const speed=h>=72?'🐢장기스윙':h>=12?'🌊스윙':h>=1?'⚡스캘퍼':'💨초단타';
+ const lr=ln/(ln+sn);
+ const dir=lr>=0.65?'롱파':lr<=0.35?'숏파':'양방향';
+ const badges=[];
+ const w30=c.w30rate!=null?c.w30rate:(c.act&&c.act.w30&&c.act.w30[1]?c.act.w30[0]/c.act.w30[1]*100:null);
+ if(c.wallet_upnl_ratio!=null&&c.wallet_upnl_ratio<-20&&w30!=null&&w30>=70)badges.push('⚠️제외주의');
+ if(c.win_rate!=null&&c.win_rate>=80)badges.push('🎯고승률');
+ else if(c.win_rate!=null&&c.win_rate<50)badges.push('💥한방형');
+ if(c.account!=null&&c.account>=500000)badges.push('🐋고래');
+ const tc=(c.top_coins||[])[0];
+ const tcCoin=tc?(Array.isArray(tc)?tc[0]:tc.coin):null;
+ const tcCnt=tc?(Array.isArray(tc)?tc[1]:tc.count):null;
+ if(tcCoin&&tcCnt!=null&&c.n>0&&tcCnt/c.n>=0.4)badges.push('📌종목집중');
+ const shown=badges.slice(0,2);
+ const label=speed+dir;
+ const title='유형 닉네임: 보유 중앙 '+h.toFixed(1)+'h · 롱 비중 '+Math.round(lr*100)+'% (롱 '+ln+'건/숏 '+sn+'건)'
+  +(c.win_rate!=null?' · 승률 '+c.win_rate.toFixed(0)+'%':'')
+  +(c.account!=null?' · 계좌 '+fmt$(c.account):'')
+  +(tcCoin?' · 1위 종목 '+tcCoin+(tcCnt!=null&&c.n>0?' '+Math.round(tcCnt/c.n*100)+'%':''):'')
+  +(badges.includes('⚠️제외주의')?' · 미실현 '+c.wallet_upnl_ratio.toFixed(0)+'%·30일 승률 '+w30.toFixed(0)+'% (승률조작 제외 기준)':'');
+ return {label,badges:shown,text:label+(shown.length?' '+shown.join(' '):''),title};
+}
+function walletCell(addr,fallbackName,subHtml){
+ const cand=addr?CANDMAP.get(addr.toLowerCase()):null;
+ const nick=cand?nickOf(cand):null;
+ const fb=(fallbackName&&!/^0x[0-9a-fA-F]{4}…/.test(fallbackName))?fallbackName:'';
+ const realName=(cand&&cand.name)||fb;
+ let main,addrLine='';
+ if(NICK_MODE==='addr'||!nick){
+  main=realName?escHtml(realName):'<span class="mono">'+escHtml(short(addr||''))+'</span>';
+  addrLine=realName?short(addr||''):'';
+ }else{
+  main='<b title="'+escHtml(nick.title)+'">'+escHtml(nick.text)+'</b>'
+   +(realName?' <span style="color:var(--mut);font-size:11px">('+escHtml(realName)+')</span>':'');
+  addrLine=NICK_MODE==='both'?short(addr||''):'';
+ }
+ return '<span style="display:inline-block;max-width:100%;overflow-wrap:anywhere;line-height:1.35">'+main+'</span>'
+  +(addrLine?'<br><span class="mono" style="color:var(--mut);font-size:11px">'+escHtml(addrLine)+'</span>':'')
+  +(subHtml?'<br><span style="color:var(--mut);font-size:11px">'+subHtml+'</span>':'');
+}
 
 /* 2026-12-26 카리나: 스크리닝 세팅창 — 통과 기준 조절 시 판정·탈락 사유 클라이언트 재계산, localStorage 저장 */
 const SCREEN_DEFAULTS={swingN:50,scalperN:100,swingRet:3,scalperRet:0.5,halves:true,winMin:0}; /* 2026-12-29 카리나: 제안 1번 승률 하한(화면 판정 전용) */
@@ -436,7 +493,7 @@ function rows(){
  const wr=+$('fWr').value; if(wr)r=r.filter(x=>(x.win_rate||0)>=wr);
  const rt=$('fRet').value; if(rt!=='')r=r.filter(x=>(x.ret_per??-1e9)>=+rt);
  const fn=+$('fN').value; if(fn)r=r.filter(x=>(x.n||0)>=fn);
- const q=$('fQ').value.trim().toLowerCase(); if(q)r=r.filter(x=>(x.addr||'').includes(q)||(x.name||'').toLowerCase().includes(q));
+ const q=$('fQ').value.trim().toLowerCase(); if(q)r=r.filter(x=>(x.addr||'').includes(q)||(x.name||'').toLowerCase().includes(q)||((nickOf(x)||{}).text||'').toLowerCase().includes(q));
  r.sort((a,b)=>{const x=a[sortKey],y=b[sortKey];if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;return (x>y?1:x<y?-1:0)*sortDir});
  return r;
 }
@@ -467,7 +524,7 @@ function render(){
  h+=`<tr class="total-row" title="표시된 ${r.length}개 지갑 합산 · 비율 열은 청산 건수 가중평균 · 기간 승률은 이익 건수/청산 건수 합산"><td></td><td>합계<span class="sub">표시 ${r.length}개 합산</span><span class="sub">비율=건수 가중평균</span></td><td title="점수는 순위 기준이라 합산하지 않음">–</td><td title="스윙 ${r.filter(x=>x.tier==='swing').length}개 · 스캘퍼 ${r.filter(x=>x.tier==='scalper').length}개 · 기타 ${r.filter(x=>x.tier!=='swing'&&x.tier!=='scalper').length}개"><span class="sub" style="font-size:12px;color:var(--tx)">${r.filter(x=>x.tier==='swing').length}/${r.filter(x=>x.tier==='scalper').length}/${r.filter(x=>x.tier!=='swing'&&x.tier!=='scalper').length}</span><span class="sub">스윙·스캘·기타</span></td><td title="계좌 자료 있는 ${cntBy(r,x=>x.account)}개 합산 ${fmt$(sumBy(r,x=>x.account))}">${fmt$(sumBy(r,x=>x.account))}</td><td title="청산 합계 ${sumBy(r,x=>x.n).toLocaleString()}건">${fmtN(sumBy(r,x=>x.n))}</td><td>${cWr==null?'–':cWr.toFixed(0)+'%'}</td><td class="${cls(cRet)}"><b>${fmtP(cRet)}</b></td><td class="${cls(cAdj)}" title="미실현 포함 건당 자료 있는 ${cntBy(r,x=>x.adj)}개만 청산 건수 가중평균">${fmtP(cAdj)}</td><td class="${cls(cTot)}" title="건당 $100 고정 기준 합계"><b>${usd(cTot)}</b></td><td>${fmtN(sumBy(r,x=>x.act&&x.act.d7))}건<span class="sub">최근 7일 체결</span></td><td>${winD(1)}</td><td>${winD(7)}</td><td>${winD(14)}</td><td>${winD(30)}</td><td class="${cls(cR1)} hideM">${fmtP(cR1)}</td><td class="${cls(cR2)} hideM">${fmtP(cR2)}</td><td title="지갑별 보유 중앙값의 청산 건수 가중평균">${cHold==null?'–':cHold.toFixed(1)+'h'}</td><td title="통과 ${r.filter(x=>x.pass).length}개 · 미실현 제외 ${r.filter(x=>x.manip_excluded).length}개">통과 ${r.filter(x=>x.pass).length}${r.filter(x=>x.manip_excluded).length?'<span class="sub">제외 '+r.filter(x=>x.manip_excluded).length+'</span>':''}</td><td>추적 ${r.filter(x=>x.rv&&x.rv.op==='track').length}개</td></tr>`;
  h+=r.map(x=>`<tr class="row" data-addr="${x.addr}">
   <td><span class="star ${stars.has(x.addr)?'on':''}" data-star="${x.addr}">★</span></td>
-  <td>${x.name?x.name+'<br>':''}<span class="mono" style="color:var(--mut)">${short(x.addr)}</span>${top10Badge(x.addr,'<br>')}${existBadge(x.addr,'<br>')}</td>
+  <td>${walletCell(x.addr,x.name)}${top10Badge(x.addr,'<br>')}${existBadge(x.addr,'<br>')}</td>
   <td title="TOP10 표시점수 (높을수록 좋음)">${x.top10score!=null?'<b style="color:var(--acc)">'+x.top10score.toFixed(0)+'</b>':'–'}</td>
   <td>${x.tier==='swing'?'스윙':'스캘퍼'}${x.whale_type?' · '+x.whale_type:''}</td>
   <td>${fmt$(x.account)}</td><td>${fmtN(x.n)}</td><td>${x.win_rate!=null?x.win_rate.toFixed(0)+'%':'–'}</td>
@@ -562,7 +619,9 @@ function detail(addr,extra,opts){
  const coins=(x.top_coins||[]).map(c=>{const coin=Array.isArray(c)?c[0]:c.coin;const cnt=Array.isArray(c)?c[1]:c.count;return coin?`<a href="https://app.hyperliquid.xyz/trade/${coin}" target="_blank" rel="noopener">${coin}</a>${cnt!=null?' '+cnt+'건':''}`:''}).filter(Boolean).join(' · ')||'자료 없음';
  let dEl=$('detail');if(!dEl){dEl=document.createElement('div');dEl.id='detail';$('detailHome').appendChild(dEl);}
  dEl.style.display='block';
- dEl.innerHTML=`<h2>${x.name||''} <span class="mono">${x.addr}</span>${top10Badge(x.addr)}${existBadge(x.addr)}</h2>
+ const _nick=(base?nickOf(base):null);
+ const _h2=(NICK_MODE!=='addr'&&_nick)?'<b title="'+escHtml(_nick.title)+'">'+escHtml(_nick.text)+'</b>'+(x.name?' <span style="color:var(--mut);font-size:14px">('+escHtml(x.name)+')</span>':'')+(NICK_MODE==='both'?' <span class="mono" style="font-size:13px;color:var(--mut)">'+escHtml(x.addr)+'</span>':''):escHtml(x.name||'')+' <span class="mono">'+escHtml(x.addr)+'</span>';
+ dEl.innerHTML=`<h2>${_h2}${top10Badge(x.addr)}${existBadge(x.addr)}</h2>
  <div style="margin-bottom:10px"><button onclick="navigator.clipboard.writeText('${x.addr}');this.textContent='복사됨'">주소 복사</button>
  <a href="https://hypurrscan.io/address/${x.addr}" target="_blank" rel="noopener">Hypurrscan 열기</a>
  <a href="https://app.hyperliquid.xyz/explorer/address/${x.addr}" target="_blank" rel="noopener">하이퍼리퀴드 지갑 현황</a>
@@ -612,7 +671,7 @@ const LIVE_ST={collecting:['수집 중','op-todo'],pass:['통과','pass'],fail:[
 const usd=v=>fmt$(v); /* 2026-12-28 카리나: 소수 2자리 폐지, fmt$와 통일 */
 async function renderLive(){
  $('filters').style.display='none';
- let d; try{const r=await fetch('cand_shadow.json',{cache:'no-store'});if(!r.ok)throw 0;d=await r.json()}catch(e){if(tab==='live'){$('live').textContent='추적 장부를 불러오지 못했습니다.';$('tbl').innerHTML=''}return}
+ let d; try{const r=await fetch('cand_shadow.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;d=await r.json()}catch(e){if(tab==='live'){$('live').textContent='추적 장부를 불러오지 못했습니다.';$('tbl').innerHTML=''}return}
  if(tab!=='live')return;
  const min=(Date.now()-d.updated_ms)/60000;
  $('live').innerHTML=`<b>추적 후보 ${d.wallets.length}개 가상 장부</b> · <b>건당 $100 고정 · 2026-12-26 새 기준선</b> · 시작 ${d.started_at} · 갱신 ${d.updated_at}${min>5?` <b class="neg">${min.toFixed(0)}분째 갱신 안 됨</b>`:''}<br><span style="color:var(--mut)">지갑당 가상 ${fmt$(d.capital_per_wallet)}. 시작 전부터 있던 포지션은 빼고 새 매매만 따라 합니다. 지갑별 청산 건수가 차기 전 숫자는 중간 현황이며 실매매 근거가 아닙니다.<br>실현·미실현은 전체 계좌값 기준 비율로 보정한 금액입니다. 2026-12-23 저녁 전에는 통합 계좌의 현물 잔고를 빼고 계산해 금액이 부풀려져 있었습니다. 건당 %는 영향이 없고, 최대 낙폭은 보정하지 않았습니다.</span>`;
@@ -622,7 +681,7 @@ async function renderLive(){
   const lw=d.wallets,lRet=wAvg(lw,x=>x.per_trade,x=>x.closed),lR1=wAvg(lw,x=>x.first,x=>x.closed),lR2=wAvg(lw,x=>x.second,x=>x.closed),lEx=wAvg(lw,x=>x.ex_top3,x=>x.closed),lWr=wAvg(lw,x=>x.win_rate,x=>x.closed),lLr=wAvg(lw,x=>x.long_ret,x=>x.long_n),lSr=wAvg(lw,x=>x.short_ret,x=>x.short_n),lR=sumBy(lw,x=>x.realized_adj),lU=sumBy(lw,x=>x.unrealized_adj),lMdd=lw.length?Math.max(...lw.map(x=>x.max_drawdown_pct||0)):null;
   const liveTotal=`<tr class="total-row" title="표시된 ${lw.length}개 지갑 합산 · 비율 열은 청산 건수 가중평균 · 최대 낙폭은 합산하지 않고 가장 큰 값"><td>합계<span class="sub">표시 ${lw.length}개 합산</span><span class="sub">비율=건수 가중평균</span></td><td title="수집 중 ${lw.filter(x=>x.status==='collecting').length}개 · 통과 ${lw.filter(x=>x.status==='pass').length}개 · 탈락 ${lw.filter(x=>x.status==='fail').length}개"><span class="sub">수집${lw.filter(x=>x.status==='collecting').length}·통과${lw.filter(x=>x.status==='pass').length}·탈락${lw.filter(x=>x.status==='fail').length}</span></td><td>${sumBy(lw,x=>x.closed)}/${sumBy(lw,x=>x.criteria&&x.criteria.min_closed)}</td><td class="${cls(lRet)}"><b>${fmtP(lRet)}</b></td><td class="hideM">${fmtP(lR1)} / ${fmtP(lR2)}</td><td class="hideM">${fmtP(lEx)}</td><td>${lWr==null?'–':lWr.toFixed(0)+'%'}</td><td>${fmtN(sumBy(lw,x=>x.long_n))}건 <span class="${cls(lLr)}">${fmtP(lLr)}</span></td><td>${fmtN(sumBy(lw,x=>x.short_n))}건 <span class="${cls(lSr)}">${fmtP(lSr)}</span></td><td>${sumBy(lw,x=>x.open)}개</td><td class="${cls(lR)}">${usd(lR)}</td><td class="${cls(lU)}">${usd(lU)}</td><td class="${cls(lR+lU)}"><b>${usd(lR+lU)}</b></td><td class="hideM" title="합산하지 않고 가장 큰 낙폭 표시">${lMdd==null?'–':lMdd.toFixed(0)+'%'}<span class="sub">최대값</span></td></tr>`;
   $('tbl').innerHTML='<colgroup><col style="width:12%"><col style="width:6%"><col style="width:6%"><col style="width:8%"><col class="hideM" style="width:8.5%"><col class="hideM" style="width:6.5%"><col style="width:5%"><col style="width:8%"><col style="width:8%"><col style="width:5%"><col style="width:7.5%"><col style="width:7.5%"><col style="width:7.5%"><col class="hideM" style="width:4.5%"></colgroup><tr><th>지갑</th><th>판정</th><th>청산</th><th>건당 (기준)</th><th class="hideM">앞/뒤</th><th class="hideM">상위 3건 제외</th><th>승률</th><th>롱</th><th>숏</th><th>보유</th><th>실현(보정)</th><th>미실현(보정)</th><th title="건당 $100 고정 기준">총이익(보정)</th><th class="hideM">최대 낙폭</th></tr>'+liveTotal+d.wallets.map(x=>`<tr class="row" data-addr="${x.addr}" title="클릭하면 지갑 상세">
- <td><span class="mono">${x.name}</span>${top10Badge(x.addr)}<br><span style="color:var(--mut);font-size:11px">${x.tier==='swing'?'스윙':'스캘퍼'}${x.since?' · '+x.since.slice(5,16)+' 시작':''}${x.error?' · <span class="neg">–</span>':''}</span></td>
+ <td>${walletCell(x.addr,x.name,(x.tier==='swing'?'스윙':'스캘퍼')+(x.since?' · '+x.since.slice(5,16)+' 시작':'')+(x.error?' · <span class="neg">–</span>':''))}${top10Badge(x.addr)}</td>
  <td><span class="badge ${LIVE_ST[x.status][1]}">${LIVE_ST[x.status][0]}</span></td><td>${x.closed}/${x.criteria.min_closed}</td>
  <td><b class="${cls(x.per_trade)}">${fmtP(x.per_trade)}</b> (+${x.criteria.per_trade}%)</td>
  <td class="hideM">${fmtP(x.first)} / ${fmtP(x.second)}</td><td class="hideM">${fmtP(x.ex_top3)}</td><td>${x.win_rate==null?'–':x.win_rate.toFixed(0)+'%'}</td>
@@ -988,7 +1047,7 @@ async function renderGroupSums(){
   :`<tr><td><b>${r.label}</b><br><span style="color:var(--mut);font-size:11px">${r.sub}</span></td><td>${fmtN(r.n)}명</td><td>${r.open>0?'<span class="blink-dot" title="보유 중"></span>':''}${fmtN(r.open)}건</td><td>${fmtN(r.closed)}${r.judge?'/'+r.judge:''}건</td><td class="${cls(r.per)}"><b>${r.per==null?'-':fmtP(r.per)}</b></td><td class="${cls(r.realized)}">${usd(r.realized)}</td><td class="${cls(r.unrealized)}">${usd(r.unrealized)}</td><td class="${cls(r.realized+r.unrealized)}"><b>${usd(r.realized+r.unrealized)}</b></td><td>${r.started}</td></tr>`).join('')
  +'</table></div>';
 }
-/* 2026-12-30 Claude: 거래 크기를 맞춘 비교. 계산은 hl-server/hl_sized.py(5분마다, 거래소 조회 없음). 파일이 없는 화면에서는 숨긴다. */
+/* 2026-12-30 Claude: 거래 크기를 맞춘 비교. 계산은 hl-server/hl_sized.py(5분마다, 시장 가격만 15분에 한 번 조회). 파일이 없는 화면에서는 숨긴다. */
 async function renderSized(){
  let bd=document.getElementById('sizedbooks');
  if(!bd){bd=document.createElement('div');bd.id='sizedbooks';const g=document.getElementById('groupsums');(g||$('tbl')).after(bd)}
@@ -997,9 +1056,9 @@ async function renderSized(){
  if(tab!=='top10'){bd.style.display='none';return}
  bd.style.display='block';
  const min=(Date.now()-Math.min(d.updated_ms,d.mids_ms))/60000,p=v=>v==null?'<td>–</td>':`<td class="${cls(v)}">${fmtP(v)}</td>`;
- bd.innerHTML=`<div class="note" style="margin:18px 0 12px"><b>⚖️ 거래 크기를 맞춘 성적</b> · 갱신 ${new Date(d.updated_ms).toLocaleString('ko-KR',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false})}${min>15?` <b class="neg">${min.toFixed(0)}분 전 자료</b>`:''}<br><span style="color:var(--mut)">$100은 <b>첫 진입에만</b> 맞춰지고, 지갑이 더 사면 같은 배율로 계속 따라 삽니다. 그래서 장부 금액 합계는 큰 거래 몇 건이 정합니다. 이 표는 거래마다 <b>손익 ÷ 산 금액</b>으로 바꿔 똑같은 무게로 셉니다. 들고 있는 거래도 지금 가격으로 넣습니다. 장부마다 시작한 날이 다르고, 끝난 거래가 50건이 안 되면 중간 현황입니다. 50건이 넘어도 기간이 짧으면 실력의 증거가 아닙니다.</span></div>`
- +'<div style="overflow-x:auto"><table class="t-top10" style="width:100%"><tr><th>장부</th><th>끝난 거래</th><th>보유</th><th>끝난 것만</th><th>보유까지</th><th>가운데 값</th><th>최고 3건 빼면</th><th>가장 커진 거래</th><th>시작일</th></tr>'
- +d.books.map(b=>`<tr><td><b>${b.label}</b></td><td>${fmtN(b.closed)}건</td><td>${fmtN(b.open)}건${b.lost?`<br><span class="neg" style="font-size:11px">${b.lost}건 가격 없음</span>`:''}</td>${p(b.closed_avg)}${p(b.avg)}${p(b.median)}${p(b.ex_top3)}<td title="$200 넘게 산 거래 ${b.over200}건">$${fmtN(b.max_bought)}</td><td>${(b.started_at||'').slice(5,10)}</td></tr>`).join('')
+ bd.innerHTML=`<div class="note" style="margin:18px 0 12px"><b>⚖️ 거래 크기를 맞춘 성적</b> · 갱신 ${new Date(d.updated_ms).toLocaleString('ko-KR',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false})}${min>15?` <b class="neg">${min.toFixed(0)}분 전 자료</b>`:''}<br><span style="color:var(--mut)">$100은 <b>첫 진입에만</b> 맞춰지고, 지갑이 더 사면 같은 배율로 계속 따라 삽니다. 그래서 장부 금액 합계는 큰 거래 몇 건이 정합니다. 이 표는 거래마다 <b>손익 ÷ 산 금액</b>으로 바꿔 똑같은 무게로 셉니다. 들고 있는 거래도 지금 가격으로 넣습니다. <b>시장 몫 빼면</b>은 보유까지 센 값에서 BTC나 S&P500이 움직여 준 몫을 덜어낸 것입니다. 하락장에서 숏이 저절로 번 몫 등이 빠집니다. 장부마다 시작한 날이 다르고, 끝난 거래가 50건이 안 되면 중간 현황입니다. 50건이 넘어도 기간이 짧으면 실력의 증거가 아닙니다.</span></div>`
+ +'<div style="overflow-x:auto"><table class="t-top10" style="width:100%"><tr><th>장부</th><th>끝난 거래</th><th>보유</th><th>끝난 것만</th><th>보유까지</th><th title="살 때마다 같은 금액만큼 시장(코인은 BTC, 주식·원자재는 S&P500)을 반대로 들었다고 치고 뺀 값">시장 몫 빼면</th><th>가운데 값</th><th>최고 3건 빼면</th><th>가장 커진 거래</th><th>시작일</th></tr>'
+ +d.books.map(b=>`<tr><td><b>${b.label}</b></td><td>${fmtN(b.closed)}건</td><td>${fmtN(b.open)}건${b.lost?`<br><span class="neg" style="font-size:11px">${b.lost}건 가격 없음</span>`:''}</td>${p(b.closed_avg)}${p(b.avg)}${p(b.ex_market)}${p(b.median)}${p(b.ex_top3)}<td title="$200 넘게 산 거래 ${b.over200}건">$${fmtN(b.max_bought)}</td><td>${(b.started_at||'').slice(5,10)}</td></tr>`).join('')
  +'</table></div>';
 }
 async function renderTop10(){
@@ -1015,7 +1074,7 @@ async function renderTop10(){
   $('tbl').innerHTML='<colgroup><col style="width:4%"><col style="width:12%"><col style="width:5%"><col style="width:8.5%"><col style="width:8.5%"><col style="width:8%"><col style="width:8%"><col style="width:9.5%"><col style="width:6.5%"><col style="width:8%"><col style="width:5.5%"><col style="width:5.5%"><col style="width:6%"><col style="width:5%"></colgroup><tr><th>순위</th><th>지갑</th><th>점수<br><span style="font-weight:400;font-size:11px">높을수록 좋음</span></th><th>건당(선정)</th><th>30일 승률</th><th title="선정 시점 지갑 미실현손익과 계좌 규모 대비 비율. 선정 점수에 반영됨">지갑 미실현<br><span style="font-weight:400;font-size:11px">선정 시점</span></th><th id="thAllPnl" style="cursor:pointer" title="지갑 전체 실현 PnL. 클릭 정렬">지갑 총수익<br><span style="font-weight:400;font-size:11px">전체 PnL</span></th><th>최근거래</th><th>섀도우 청산</th><th>섀도우 건당</th><th>승률</th><th>보유</th><th title="건당 $100 고정 기준">총이익</th><th>최대 낙폭</th></tr>'
 +top10TotalRow(d)
  +[...sortByAllPnl(d.wallets.filter(w=>!w.exited),T10SORT),...d.wallets.filter(w=>w.exited).map(x=>({x,i:-1}))].map(({x,i})=>`<tr class="row" data-addr="${x.addr}" title="클릭하면 지갑 상세"><td>${i<0?'<span style="color:var(--mut);font-size:11px" title="재선정에서 탈락했지만 보유 포지션 청산까지 추적 중">탈락</span>':`<span class="rankb${i<3?' r'+(i+1):''}">${i+1}</span>`}</td>
- <td><span class="mono"><b>${x.name}</b></span><br><span style="color:var(--mut);font-size:11px">${x.exited?'탈락 · 보유 청산까지 추적':(x.tier==='swing'?'스윙':'스캘퍼')}${x.since?' · '+x.since.slice(5,16)+' 진입':''}</span></td>
+ <td>${walletCell(x.addr,x.name,(x.exited?'탈락 · 보유 청산까지 추적':(x.tier==='swing'?'스윙':'스캘퍼'))+(x.since?' · '+x.since.slice(5,16)+' 진입':''))}</td>
  <td>${x.score!=null?(1000-x.score).toFixed(0):'-'}</td>
  <td class="${cls(x.ret_per)}">${x.ret_per==null?'-':fmtP(x.ret_per)+' ('+fmtN(x.n)+'건)'}</td>
  <td>${x.w30_rate!=null?x.w30_rate.toFixed(0)+'% ('+fmtN(x.w30_n)+'건)':'-'}</td>
@@ -1044,7 +1103,7 @@ async function renderTop10Pass(){
  +'<table class="t-top10" style="width:100%"><colgroup><col style="width:4%"><col style="width:12%"><col style="width:5%"><col style="width:8.5%"><col style="width:8.5%"><col style="width:8%"><col style="width:8%"><col style="width:9.5%"><col style="width:6.5%"><col style="width:8%"><col style="width:5.5%"><col style="width:5.5%"><col style="width:6%"><col style="width:5%"></colgroup><tr><th>순위</th><th>지갑</th><th>점수<br><span style="font-weight:400;font-size:11px">높을수록 좋음</span></th><th>건당(선정)</th><th>30일 승률</th><th>지갑 미실현<br><span style="font-weight:400;font-size:11px">선정 시점</span></th><th id="thAllPnlP" style="cursor:pointer" title="지갑 전체 실현 PnL. 클릭 정렬">지갑 총수익<br><span style="font-weight:400;font-size:11px">전체 PnL</span></th><th>최근거래</th><th>섀도우 청산</th><th>섀도우 건당</th><th>승률</th><th>보유</th><th title="건당 $100 고정 기준">총이익</th><th>최대 낙폭</th></tr>'
 +top10TotalRow(d)
  +[...sortByAllPnl(d.wallets.filter(w=>!w.exited),T10PSORT),...d.wallets.filter(w=>w.exited).map(x=>({x,i:-1}))].map(({x,i})=>`<tr class="rowp" data-addr="${x.addr}" title="클릭하면 지갑 상세"><td>${i<0?'<span style="color:var(--mut);font-size:11px" title="재선정에서 탈락했지만 보유 포지션 청산까지 추적 중">탈락</span>':`<span class="rankb${i<3?' r'+(i+1):''}">${i+1}</span>`}</td>
- <td><span class="mono"><b>${x.name}</b></span><br><span style="color:var(--mut);font-size:11px">${x.exited?'탈락 · 보유 청산까지 추적':(x.tier==='swing'?'스윙':'스캘퍼')}${x.since?' · '+x.since.slice(5,16)+' 진입':''}</span></td>
+ <td>${walletCell(x.addr,x.name,(x.exited?'탈락 · 보유 청산까지 추적':(x.tier==='swing'?'스윙':'스캘퍼'))+(x.since?' · '+x.since.slice(5,16)+' 진입':''))}</td>
  <td>${x.score!=null?(1000-x.score).toFixed(0):'-'}</td>
  <td class="${cls(x.ret_per)}">${x.ret_per==null?'-':fmtP(x.ret_per)+' ('+fmtN(x.n)+'건)'}</td>
  <td>${x.w30_rate!=null?x.w30_rate.toFixed(0)+'% ('+fmtN(x.w30_n)+'건)':'-'}</td>
@@ -1078,7 +1137,7 @@ async function renderPassAll(){
   $('tbl').innerHTML='<colgroup><col style="width:4%"><col style="width:12%"><col style="width:5%"><col style="width:8.5%"><col style="width:8.5%"><col style="width:8%"><col style="width:8%"><col style="width:9.5%"><col style="width:6.5%"><col style="width:8%"><col style="width:5.5%"><col style="width:5.5%"><col style="width:6%"><col style="width:5%"></colgroup><tr><th>순위</th><th>지갑</th><th>점수<br><span style="font-weight:400;font-size:11px">높을수록 좋음</span></th><th>건당(선정)</th><th>30일 승률</th><th>지갑 미실현<br><span style="font-weight:400;font-size:11px">선정 시점</span></th><th id="thAllPnlA" style="cursor:pointer" title="지갑 전체 실현 PnL. 클릭 정렬">지갑 총수익<br><span style="font-weight:400;font-size:11px">전체 PnL</span></th><th>최근거래</th><th>섀도우 청산</th><th>섀도우 건당</th><th>승률</th><th>보유</th><th title="건당 $100 고정 기준">총이익</th><th>최대 낙폭</th></tr>'
 +top10TotalRow(d)
  +[...sortByAllPnl(d.wallets.filter(w=>!w.exited),T10ASORT),...d.wallets.filter(w=>w.exited).map(x=>({x,i:-1}))].map(({x,i})=>`<tr class="row" data-addr="${x.addr}" title="클릭하면 지갑 상세"><td>${i<0?'<span style="color:var(--mut);font-size:11px" title="재선정에서 탈락했지만 보유 포지션 청산까지 추적 중">탈락</span>':`<span class="rankb${i<3?' r'+(i+1):''}">${i+1}</span>`}</td>
- <td><span class="mono"><b>${x.name}</b></span><br><span style="color:var(--mut);font-size:11px">${x.exited?'탈락 · 보유 청산까지 추적':(x.tier==='swing'?'스윙':'스캘퍼')}${x.since?' · '+x.since.slice(5,16)+' 진입':''}</span></td>
+ <td>${walletCell(x.addr,x.name,(x.exited?'탈락 · 보유 청산까지 추적':(x.tier==='swing'?'스윙':'스캘퍼'))+(x.since?' · '+x.since.slice(5,16)+' 진입':''))}</td>
  <td>${x.score!=null?(1000-x.score).toFixed(0):'-'}</td>
  <td class="${cls(x.ret_per)}">${x.ret_per==null?'-':fmtP(x.ret_per)+' ('+fmtN(x.n)+'건)'}</td>
  <td>${x.w30_rate!=null?x.w30_rate.toFixed(0)+'% ('+fmtN(x.w30_n)+'건)':'-'}</td>
@@ -1110,11 +1169,11 @@ async function renderExistShadow(){
  ed.innerHTML=`<!-- 2026-12-28 카리나: 기존18 보조 헤더도 note 카드 박스로 통일 --><div class="note" style="margin:18px 0 12px"><b>🐋 기존 18개 섀도우 현황 (전방 장부)</b> · <b>건당 $100 고정</b> · 갱신 ${upd}${min>5?` <b class="neg">${min.toFixed(0)}분째 갱신 안 됨</b>`:''}<br><span style="color:var(--mut)">위 표는 과거 백테스트이고, 이 표는 기존 18개 지갑을 실제로 따라가는 가상 장부(hl_copy_shadow)입니다. 보유중 ${t.openCount??sumBy(ws,x=>x.openCount)}건 · 청산 ${t.closedCount??sumBy(ws,x=>x.closedCount)}/${(t.judgment&&t.judgment.min_closed)||50}건 — 50건 전 숫자는 중간 현황이며 실매매 근거가 아닙니다. 총이익은 보정 금액 기준입니다.</span></div>`
  +'<table class="t-top10" style="width:100%"><colgroup><col style="width:26%"><col style="width:10%"><col style="width:10%"><col style="width:12%"><col style="width:14%"><col style="width:14%"><col style="width:14%"></colgroup><tr><th>지갑</th><th>섀도우 청산</th><th>승률</th><th>보유</th><th>실현(보정)</th><th>미실현(보정)</th><th title="건당 $100 고정 기준">총이익(보정)</th></tr>'
  +`<tr class="total-row" title="표시된 ${ws.length}개 지갑 합산 · 비율 열은 청산 건수 가중평균"><td>합계<span class="sub">표시 ${ws.length}개 합산</span><span class="sub">비율=건수 가중평균</span></td><td>${fmtN(sumBy(ws,x=>x.closedCount))}건</td><td>${eWr==null?'–':eWr.toFixed(0)+'%'}</td><td>${sumBy(ws,x=>x.openCount)}개</td><td class="${cls(sumBy(ws,x=>x.closedNetAdj))}">${usd(sumBy(ws,x=>x.closedNetAdj))}</td><td class="${cls(sumBy(ws,x=>x.unrealizedAdj))}">${usd(sumBy(ws,x=>x.unrealizedAdj))}</td><td class="${cls(sumBy(ws,x=>x.totalAdj))}"><b>${usd(sumBy(ws,x=>x.totalAdj))}</b></td></tr>`
- +ws.map(x=>`<tr><td>${x.name}<br><span class="mono" style="color:var(--mut);font-size:11px">${short(x.address||'')}</span></td><td>${fmtN(x.closedCount)}건</td><td>${x.winRate==null?'–':x.winRate.toFixed(0)+'%'}</td><td>${x.openCount>0?'<span class="blink-dot" title="보유 중"></span>':''}${x.openCount}개</td><td class="${cls(x.closedNetAdj)}">${usd(x.closedNetAdj)}</td><td class="${cls(x.unrealizedAdj)}">${usd(x.unrealizedAdj)}</td><td class="${cls(x.totalAdj)}"><b>${usd(x.totalAdj)}</b></td></tr>`).join('')
+ +ws.map(x=>`<tr><td>${walletCell(x.address||'',x.name)}</td><td>${fmtN(x.closedCount)}건</td><td>${x.winRate==null?'–':x.winRate.toFixed(0)+'%'}</td><td>${x.openCount>0?'<span class="blink-dot" title="보유 중"></span>':''}${x.openCount}개</td><td class="${cls(x.closedNetAdj)}">${usd(x.closedNetAdj)}</td><td class="${cls(x.unrealizedAdj)}">${usd(x.unrealizedAdj)}</td><td class="${cls(x.totalAdj)}"><b>${usd(x.totalAdj)}</b></td></tr>`).join('')
  +'</table>';
 }
 /* 2026-12-26 카리나: 전 탭 보유 신호등 — 스크리닝은 섀도우 장부 확인분, 기존 18개는 실시간 조회 */
-async function loadOpenKnown(){try{const fs=['cand_shadow.json','top10_shadow.json','top10pass_shadow.json','passall_shadow.json'];  /* 2026-12-27 카리나 */const ds=await Promise.all(fs.map(f=>fetch(f,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)));OPEN_KNOWN=new Set();ds.forEach(d=>{(d&&d.wallets||[]).forEach(w=>{if(w.open>0)OPEN_KNOWN.add(w.addr.toLowerCase())})});if(tab==='cand')render()}catch(e){}}
+async function loadOpenKnown(){try{const fs=['cand_shadow.json','top10_shadow.json','top10pass_shadow.json','passall_shadow.json'];  /* 2026-12-27 카리나 */const ds=await Promise.all(fs.map(f=>fetch(f+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)));OPEN_KNOWN=new Set();ds.forEach(d=>{(d&&d.wallets||[]).forEach(w=>{if(w.open>0)OPEN_KNOWN.add(w.addr.toLowerCase())})});if(tab==='cand')render()}catch(e){}}
 loadOpenKnown();setInterval(loadOpenKnown,60000);
 let existOpenCache={t:0,map:{}};
 async function loadExistOpen(){const cells=document.querySelectorAll('[data-open]');if(!cells.length)return;
@@ -1132,7 +1191,7 @@ function renderExist(){
  /* 2026-12-27 카리나: 기존 18개 합계 행 — 표시 지갑 전체 기준, 맨 위 고정·정렬 제외, 비율=청산 건수 가중평균, 낙폭은 단순 합산 */
  const eWr=wAvg(r,x=>x.wr,x=>x.n),eRet=wAvg(r,x=>x.ret,x=>x.n),eTot=sumBy(r,x=>x.ret*x.n),eR1=wAvg(r,x=>x.r1,x=>x.n),eR2=wAvg(r,x=>x.r2,x=>x.n),eLr=wAvg(r,x=>x.lr,x=>x.ln),eSr=wAvg(r,x=>x.sr,x=>x.sn),eHold=wAvg(r,x=>x.hold,x=>x.n);
  h+=`<tr class="total-row exist-total" title="표시된 ${r.length}개 지갑 합산 · 비율 열은 청산 건수 가중평균 · 최대 낙폭은 단순 합산"><td>합계<span class="sub">표시 ${r.length}개 합산 · 비율=건수 가중평균</span></td><td>${fmtN(sumBy(r,x=>x.n))}</td><td>${eWr==null?'–':eWr.toFixed(0)+'%'}</td><td class="${cls(eRet)}"><b>${fmtP(eRet)}</b></td><td class="${cls(eTot)}" title="건당 $100 고정 기준 합계"><b>${usd(eTot)}</b></td><td class="hideM"><span class="${cls(eR1)}">${fmtP(eR1)}</span> / <span class="${cls(eR2)}">${fmtP(eR2)}</span></td><td>${fmtN(sumBy(r,x=>x.ln))}건 <span class="${cls(eLr)}">${fmtP(eLr)}</span></td><td>${fmtN(sumBy(r,x=>x.sn))}건 <span class="${cls(eSr)}">${fmtP(eSr)}</span></td><td>${eHold==null?'–':eHold.toFixed(1)+'h'}</td><td id="existTotalOpen">…</td><td class="neg">${usd(sumBy(r,x=>x.mdd))}</td><td>합계<span class="sub">낙폭=단순 합산</span></td></tr>`;
- h+=r.map(x=>`<tr class="row" data-addr="${EXIST_ADDR[x.name]||''}" data-name="${x.name}" title="클릭하면 지갑 상세"><td>${x.name}${EXIST_ADDR[x.name]?'<br><span class="mono" style="color:var(--mut);font-size:11px">'+short(EXIST_ADDR[x.name])+'</span>'+top10Badge(EXIST_ADDR[x.name],' '):''}</td><td>${fmtN(x.n)}</td><td>${x.wr.toFixed(0)}%</td>
+ h+=r.map(x=>`<tr class="row" data-addr="${EXIST_ADDR[x.name]||''}" data-name="${x.name}" title="클릭하면 지갑 상세"><td>${walletCell(EXIST_ADDR[x.name]||'',x.name)}${EXIST_ADDR[x.name]?top10Badge(EXIST_ADDR[x.name],' '):''}</td><td>${fmtN(x.n)}</td><td>${x.wr.toFixed(0)}%</td>
  <td class="${cls(x.ret)}"><b>${fmtP(x.ret)}</b></td>
  <td class="${cls(x.ret*x.n)}" title="건당 $100 고정 기준 합계"><b>${usd(x.ret*x.n)}</b></td>
  <td class="hideM"><span class="${cls(x.r1)}">${fmtP(x.r1)}</span> / <span class="${cls(x.r2)}">${fmtP(x.r2)}</span></td>
@@ -1149,6 +1208,27 @@ $('btnSettings').onclick=()=>{const el=$('settings');el.style.display=el.style.d
 ['sSwingN','sScalperN','sSwingRet','sScalperRet','sHalves','sWinMin'].forEach(id=>$(id).addEventListener('input',onSettingsChange));
 $('btnSettingsReset').onclick=()=>{SCREEN={...SCREEN_DEFAULTS};try{localStorage.removeItem('hl-explorer-screen-settings')}catch(e){}syncSettingsInputs();applyScreen();render()};
 syncSettingsInputs();applyScreen();
+/* 2026-12-30 카리나: 닉네임 옵션 선택 + 수동 새로고침 (사용자 지시). 옵션 변경 시 현재 탭만 재렌더,
+   새로고침은 섀도우/라이브 탭은 JSON 재조회, 임베드 데이터 탭(후보·제안)은 탭 보존 후 페이지 새로고침. */
+(function(){
+ const sel=$('nickMode');if(sel){sel.value=NICK_MODE;sel.onchange=()=>{NICK_MODE=sel.value;try{localStorage.setItem('hl-explorer-nickname-mode',NICK_MODE)}catch(e){}render()};}
+ const btn=$('btnRefresh');
+ if(btn)btn.onclick=async()=>{
+  if(btn.disabled)return;btn.disabled=true;const old=btn.textContent;btn.textContent='⏳ 새로고침 중…';
+  try{
+   if(tab==='top10'){await loadTop10();await renderTop10();}
+   else if(tab==='passall'){await renderPassAll();}
+   else if(tab==='live'){await renderLive();}
+   else if(tab==='exist'){renderExist();await renderExistShadow();}
+   else{try{sessionStorage.setItem('hl-explorer-tab-restore',tab)}catch(e){}location.reload();return;}
+  }catch(e){}
+  btn.disabled=false;btn.textContent=old;
+ };
+ try{const rt=sessionStorage.getItem('hl-explorer-tab-restore');
+  if(rt&&TABS[rt]){sessionStorage.removeItem('hl-explorer-tab-restore');tab=rt;
+   Object.entries(TABS).forEach(([k,id])=>$(id).classList.toggle('on',k===rt));}
+ }catch(e){}
+})();
 render();loadTop10();
 /* 2026-12-29 카리나: #prop 해시로 제안 필터 탭 바로 열기 */
 if(location.hash==='#prop')$('tabProp').click();
