@@ -166,7 +166,7 @@ tr.total-row td,tr.exist-total td{background:color-mix(in srgb,var(--acc,#0052cc
 tr.total-row .sub,tr.exist-total .sub{display:block;color:var(--mut);font-size:11px;font-weight:600}
 </style></head><body><div class="topbar"><div class="topbar-in"><span class="bobos-logo"><span class="bobos-big"><span class="bobos-grad">BOBOS</span><span class="bobos-slash">/</span></span><span class="bobos-under"><span class="bobos-line"></span><span class="bobos-sys2">SYSTEMS</span></span></span><span class="sp"></span><a href="https://bobos7707.github.io/bobos-hub/">BOBOS Hub</a><span class="theme-seg" role="group" aria-label="화면 모드"><button type="button" data-theme-btn="light">라이트</button><button type="button" data-theme-btn="dark">다크</button><button type="button" data-theme-btn="system">시스템</button></span></div></div><div class="wrap">
 <section class="hero"><div class="eyebrow">HYPERLIQUID · WALLET EXPLORER</div><h1>하리 지갑 탐색기</h1>
-<div class="sub">하이퍼리퀴드 리더보드 스크리닝 후보를 우리 판정 기준(건당 수익률·앞/뒤 절반·보유시간·승률)으로 필터링 · 2026-12-22 스크리닝 · 과거 성적으로 고른 생존자 편향 있음, 전방 섀도우 검증 전 실매매 근거 아님 · 후보 데이터 최종 업데이트 2026-12-29 13:48 (4시간마다 자동 갱신) · 최근거래·승률 1/7/14/30일도 같은 회차 수집 기준 — 최근거래는 마지막 체결 시점과 최근 7일 체결 건수, 승률은 청산 체결 기준이고 괄호는 청산 건수, 총이익은 건당 $100 고정</div><div class="updated">최종 업데이트 <b>2026-12-29 13:48</b> · 장부 2026-12-29 14:06 · 공개 스냅샷 · 자동 갱신</div></section>
+<div class="sub">하이퍼리퀴드 리더보드 스크리닝 후보를 우리 판정 기준(건당 수익률·앞/뒤 절반·보유시간·승률)으로 필터링 · 2026-12-22 스크리닝 · 과거 성적으로 고른 생존자 편향 있음, 전방 섀도우 검증 전 실매매 근거 아님 · 후보 데이터 최종 업데이트 2026-12-29 13:48 (4시간마다 자동 갱신) · 최근거래·승률 1/7/14/30일도 같은 회차 수집 기준 — 최근거래는 마지막 체결 시점과 최근 7일 체결 건수, 승률은 청산 체결 기준이고 괄호는 청산 건수, 총이익은 건당 $100 고정</div><div class="updated">최종 업데이트 <b>2026-12-29 14:14</b> · 장부 2026-12-29 14:14 · 공개 스냅샷 · 자동 갱신</div></section>
 <div class="note"><b>2026-12-23 추가 조사</b><br>통과 29개를 모두 체결까지 확인했습니다. 추적 후보 12개, 보류 10개, 제외 의견 7개입니다. 추적 장부에는 그중 7개를 담았습니다. 표본 부족으로 미통과였던 스윙 지갑 13개도 체결로 다시 계산해 3개를 더 담았습니다(장부 총 10개). 의견은 통과 기준과 별개이고, 가상 추적을 해볼 만하다는 뜻이지 실매매 근거가 아닙니다.</div>
 <div class="kpis" id="kpis"></div>
 <div class="tabs"><button id="tabCand">스크리닝 후보</button><button id="tabExist">기존 18개</button><button id="tabLive">추적 장부</button><button id="tabTop10" class="on">🏆 TOP10 섀도우</button> <!-- 2026-12-28 카리나: 새로고침 기본 탭 TOP10 --><button id="tabPassAll">🟢 통과 전체 섀도우</button><button id="tabProp">🧪 제안 필터</button></div>
@@ -414,6 +414,7 @@ function render(){
  kpis();
  if(tab!=='cand')$('settings').style.display='none';
  const pp=document.getElementById('propPanel');if(pp)pp.style.display=tab==='prop'?'block':'none'; /* 2026-12-29 카리나 제안 필터 */
+ const psd=document.getElementById('propshadows');if(psd&&tab!=='top10')psd.style.display='none'; /* 2026-12-29 카리나 */
  $('tbl').style.display=tab==='prop'?'none':'';
  $('live').style.display=(tab==='live'||tab==='top10'||tab==='passall')?'block':'none';
  if(tab==='live'){renderLive();return}
@@ -421,6 +422,7 @@ function render(){
  if(tab==='top10'){renderTop10();return}
  if(tab==='passall'){renderPassAll();return}
  if(tab==='prop'){renderProp();return} /* 2026-12-29 카리나 제안 필터 */  /* 2026-12-27 카리나: 통과 전체 섀도우 탭 */
+/* 2026-12-27 카리나: 통과 전체 섀도우 탭 */
  if(tab==='exist'){renderExist();return}
  $('filters').style.display='flex';
  const r=rows(); $('cnt').textContent=r.length+'개';
@@ -871,6 +873,30 @@ document.getElementById('propPanel').addEventListener('click',e=>{const b=e.targ
 /* 2026-12-26 카리나: 장부 로드 재시도. 예전엔 일시 실패 한 번에 표를 지우고 통과한정까지 옛 데이터로 멈췄다(사용자 스크린샷 14:51) */
 async function fetchJsonRetry(url){let e;for(let i=0;i<3;i++){try{const r=await fetch(url+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json()}catch(err){e=err;await new Promise(s=>setTimeout(s,800*(i+1)))}}throw e}
 function loadWarn(el,msg){if(!el)return;let w=el.querySelector('.loadwarn');if(!w){w=document.createElement('div');w.className='loadwarn neg';el.prepend(w)}w.textContent=msg}
+/* 2026-12-29 카리나: 제안 섀도우 4개 가동 현황 표 — TOP10 탭 아래(통과한정 표 다음)에 행으로 표시.
+   데이터는 prop_*_shadow.json(1분 미러 장부)에서 읽음, 하드코딩 없음. 표시만 추가, 선정·장부 무변경. */
+async function renderPropShadows(){
+ let pd=document.getElementById('propshadows');
+ if(!pd){pd=document.createElement('div');pd.id='propshadows';const tp=document.getElementById('top10pass');(tp||$('tbl')).after(pd)}
+ if(tab!=='top10'){pd.style.display='none';return}
+ pd.style.display='block';
+ const defs=[['weights','가중치 건당↑·승률 제거','TOP10 기준선'],['win50','승률 50% 하한 추가','통과한정 기준선'],['top10n','TOP10 인원 10명','TOP10 기준선'],['passn','통과한정 인원 10명','통과한정 기준선']];
+ const rows=await Promise.all(defs.map(async([id,label,base])=>{
+  try{const d=await fetchJsonRetry('prop_'+id+'_shadow.json');const ws=d.wallets||[];
+   const realized=ws.reduce((a,w)=>a+(w.realized||0),0),unrealized=ws.reduce((a,w)=>a+(w.unrealized||0),0);
+   const closed=d.total_closed??ws.reduce((a,w)=>a+(w.closed||0),0),open=d.total_open??ws.reduce((a,w)=>a+(w.open||0),0);
+   const per=closed?((realized/closed)/100*100):null;
+   return {id,label,base,d,realized,unrealized,closed,open,per};
+  }catch(e){return {id,label,base,err:true}}
+ }));
+ if(tab!=='top10'){pd.style.display='none';return}
+ const upd=rows.filter(r=>r.d).map(r=>r.d.updated_at).sort().pop()||'-';
+ pd.innerHTML=`<div class="note" style="margin:18px 0 12px"><b>🧪 제안 섀도우 4개 가동 현황</b> · <b>건당 $100 고정</b> · 갱신 ${upd}<br><span style="color:var(--mut)">12-29 백테스트 제안 4개를 현행 장부와 별도로 쌓는 전방 섀도우입니다. 판정은 청산 50건, 그 전 숫자는 중간 현황이며 실매매 근거가 아닙니다. 자세한 조건·판정 기준은 🧪 제안 필터 탭 카드에 있습니다.</span></div>`
+ +'<div style="overflow-x:auto"><table class="t-top10" style="width:100%"><tr><th>섀도우</th><th>멤버</th><th>보유</th><th>청산</th><th>섀도우 건당</th><th>실현</th><th>미실현</th><th>총이익</th><th>시작일</th></tr>'
+ +rows.map(r=>r.err?`<tr><td><b>${r.label}</b><br><span style="color:var(--mut);font-size:11px">${r.id} · ${r.base}</span></td><td colspan="8" style="color:var(--mut)">장부를 불러오지 못했습니다. 1분 뒤 자동 재시도합니다.</td></tr>`
+  :`<tr><td><b>${r.label}</b><br><span style="color:var(--mut);font-size:11px">${r.id} · ${r.base}</span></td><td>${fmtN(r.d.member_count)}명</td><td>${r.open>0?'<span class="blink-dot" title="보유 중"></span>':''}${fmtN(r.open)}건</td><td>${fmtN(r.closed)}/${r.d.judgment_min_closed||50}건</td><td class="${cls(r.per)}"><b>${r.per==null?'-':fmtP(r.per)}</b></td><td class="${cls(r.realized)}">${usd(r.realized)}</td><td class="${cls(r.unrealized)}">${usd(r.unrealized)}</td><td class="${cls(r.realized+r.unrealized)}"><b>${usd(r.realized+r.unrealized)}</b></td><td>${(r.d.started_at||'').slice(0,16)}</td></tr>`).join('')
+ +'</table></div>';
+}
 async function renderTop10(){
  $('filters').style.display='none';
  let d; try{d=await fetchJsonRetry('top10_shadow.json')}catch(e){renderTop10Pass();if(tab==='top10'){if($('tbl').innerHTML)loadWarn($('live'),'⚠ TOP10 장부 갱신 실패 — 아래는 이전 데이터입니다. 1분 뒤 자동 재시도합니다.');else $('live').textContent='TOP10 섀도우 장부를 불러오지 못했습니다. 1분 뒤 자동 재시도합니다.'}return}
@@ -927,6 +953,7 @@ async function renderTop10Pass(){
  document.querySelectorAll('tr.rowp').forEach(tr=>tr.onclick=()=>detail(tr.dataset.addr,d.wallets.find(w=>w.addr===tr.dataset.addr),{row:tr}));
  const thp=$('thAllPnlP');if(thp){thp.innerHTML+=T10PSORT.dir?(T10PSORT.dir<0?' ▼':' ▲'):'';thp.onclick=()=>{T10PSORT.dir=T10PSORT.dir===-1?1:-1;renderTop10Pass()}}
  if(detailAddr&&!document.getElementById('detailRow')){const w=d.wallets.find(w=>w.addr===detailAddr);if(w)detail(detailAddr,w,{noScroll:true});}
+ renderPropShadows(); /* 2026-12-29 카리나: 제안 섀도우 현황 표 */
 }
 
 /* 2026-12-27 카리나: 통과 전체 섀도우 탭 — 스크리닝 통과 풀 전체(자격+승률조작 제외) 별도 장부.
