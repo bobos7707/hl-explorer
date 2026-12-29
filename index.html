@@ -166,10 +166,10 @@ tr.total-row td,tr.exist-total td{background:color-mix(in srgb,var(--acc,#0052cc
 tr.total-row .sub,tr.exist-total .sub{display:block;color:var(--mut);font-size:11px;font-weight:600}
 </style></head><body><div class="topbar"><div class="topbar-in"><span class="bobos-logo"><span class="bobos-big"><span class="bobos-grad">BOBOS</span><span class="bobos-slash">/</span></span><span class="bobos-under"><span class="bobos-line"></span><span class="bobos-sys2">SYSTEMS</span></span></span><span class="sp"></span><a href="https://bobos7707.github.io/bobos-hub/">BOBOS Hub</a><span class="theme-seg" role="group" aria-label="화면 모드"><button type="button" data-theme-btn="light">라이트</button><button type="button" data-theme-btn="dark">다크</button><button type="button" data-theme-btn="system">시스템</button></span></div></div><div class="wrap">
 <section class="hero"><div class="eyebrow">HYPERLIQUID · WALLET EXPLORER</div><h1>하리 지갑 탐색기</h1>
-<div class="sub">하이퍼리퀴드 리더보드 스크리닝 후보를 우리 판정 기준(건당 수익률·앞/뒤 절반·보유시간·승률)으로 필터링 · 2026-12-22 스크리닝 · 과거 성적으로 고른 생존자 편향 있음, 전방 섀도우 검증 전 실매매 근거 아님 · 후보 데이터 최종 업데이트 2026-12-30 01:43 (4시간마다 자동 갱신) · 최근거래·승률 1/7/14/30일도 같은 회차 수집 기준 — 최근거래는 마지막 체결 시점과 최근 7일 체결 건수, 승률은 청산 체결 기준이고 괄호는 청산 건수, 총이익은 건당 $100 고정</div><div class="updated">최종 업데이트 <b>2026-12-30 03:41</b> · 장부 2026-12-30 04:06 · 공개 스냅샷 · 자동 갱신</div></section>
+<div class="sub">하이퍼리퀴드 리더보드 스크리닝 후보를 우리 판정 기준(건당 수익률·앞/뒤 절반·보유시간·승률)으로 필터링 · 2026-12-22 스크리닝 · 과거 성적으로 고른 생존자 편향 있음, 전방 섀도우 검증 전 실매매 근거 아님 · 후보 데이터 최종 업데이트 2026-12-30 01:43 (4시간마다 자동 갱신) · 최근거래·승률 1/7/14/30일도 같은 회차 수집 기준 — 최근거래는 마지막 체결 시점과 최근 7일 체결 건수, 승률은 청산 체결 기준이고 괄호는 청산 건수, 총이익은 건당 $100 고정</div><div class="updated">최종 업데이트 <b>2026-12-30 04:50</b> · 장부 2026-12-30 04:52 · 공개 스냅샷 · 자동 갱신</div></section>
 <div class="note"><b>2026-12-23 추가 조사</b><br>통과 29개를 모두 체결까지 확인했습니다. 추적 후보 12개, 보류 10개, 제외 의견 7개입니다. 추적 장부에는 그중 7개를 담았습니다. 표본 부족으로 미통과였던 스윙 지갑 13개도 체결로 다시 계산해 3개를 더 담았습니다(장부 총 10개). 의견은 통과 기준과 별개이고, 가상 추적을 해볼 만하다는 뜻이지 실매매 근거가 아닙니다.</div>
 <div class="kpis" id="kpis"></div>
-<div class="tabs"><button id="tabDream" title="Best of Best 5명 전용 탭">🏆 드림팀</button><button id="tabCand">스크리닝 후보</button><button id="tabExist">기존 18개</button><button id="tabLive">추적 장부</button><button id="tabTop10" class="on">🏆 TOP10 섀도우</button> <!-- 2026-12-28 카리나: 새로고침 기본 탭 TOP10 --><button id="tabPassAll">🟢 통과 전체 섀도우</button><button id="tabProp">🧪 제안 필터</button><button id="tabBt">📜 백테 기록</button><span style="margin-left:auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap"><label style="color:var(--mut);font-size:12px" title="지갑 닉네임 표시 방식: 유형(속도+방향+배지)으로 만든 닉네임을 주소와 함께/닉네임만/주소만 중 선택. 선택은 이 브라우저에 저장됩니다">닉네임 <select id="nickMode" title="닉네임 표시 방식 선택 (저장됨)"><option value="both">닉네임+주소</option><option value="nick">닉네임만</option><option value="addr">주소만</option></select></label><button id="btnRefresh" type="button" title="현재 탭 데이터를 다시 불러옵니다 (섀도우 탭은 장부 JSON 재조회, 후보 탭은 페이지 새로고침 후 탭 유지)">🔄 새로고침</button></span></div>
+<div class="tabs"><button id="tabDream" title="Best of Best 5명 전용 탭">🏆 드림팀</button><button id="tabCand">스크리닝 후보</button><button id="tabExist">기존 18개</button><button id="tabLive">추적 장부</button><button id="tabTop10" class="on">🏆 TOP10 섀도우</button> <!-- 2026-12-28 카리나: 새로고침 기본 탭 TOP10 --><button id="tabPassAll">🟢 통과 전체 섀도우</button><button id="tabProp">🧪 제안 필터</button><button id="tabBt">📜 백테 기록</button><button id="tabPred" title="폴리마켓 카테고리별 전문지갑 — 확정 시장 성적 + 현재 베팅 (신호용, 카피 매매 아님)">🔮 예측시장</button><span style="margin-left:auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap"><label style="color:var(--mut);font-size:12px" title="지갑 닉네임 표시 방식: 유형(속도+방향+배지)으로 만든 닉네임을 주소와 함께/닉네임만/주소만 중 선택. 선택은 이 브라우저에 저장됩니다">닉네임 <select id="nickMode" title="닉네임 표시 방식 선택 (저장됨)"><option value="both">닉네임+주소</option><option value="nick">닉네임만</option><option value="addr">주소만</option></select></label><button id="btnRefresh" type="button" title="현재 탭 데이터를 다시 불러옵니다 (섀도우 탭은 장부 JSON 재조회, 후보 탭은 페이지 새로고침 후 탭 유지)">🔄 새로고침</button></span></div>
 <div class="filters" id="filters">
 <label>티어 <select id="fTier"><option value="">전체</option><option value="swing">스윙</option><option value="scalper">스캘퍼</option></select></label>
 <label>의견 <select id="fOp"><option value="">전체</option><option value="track">추적 후보</option><option value="hold">보류</option><option value="drop">제외 의견</option><option value="top10">🏆 TOP10</option><option value="exist">🐋 기존 18개</option></select></label>
@@ -495,7 +495,7 @@ function applyKpiFilter(key){
  if(key==='scalper')$('fTier').value='scalper';
  if(key==='track')$('fOp').value='track';
  if(key==='star')$('fStar').checked=true;
- if(tab!=='cand'){tab='cand';closeDetail();const pd=document.getElementById('top10pass');if(pd)pd.style.display='none';['tabDream','tabCand','tabExist','tabLive','tabTop10','tabPassAll','tabProp','tabBt'].forEach(id=>$(id).classList.toggle('on',id==='tabCand'));}
+ if(tab!=='cand'){tab='cand';closeDetail();const pd=document.getElementById('top10pass');if(pd)pd.style.display='none';['tabDream','tabCand','tabExist','tabLive','tabTop10','tabPassAll','tabProp','tabBt','tabPred'].forEach(id=>$(id).classList.toggle('on',id==='tabCand'));}
  render();
  /* 2026-12-26 카리나: KPI 클릭 결과가 화면 밖이면 안 되는 것처럼 보여 필터 줄로 스크롤 */
  try{$('filters').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}
@@ -530,9 +530,11 @@ function render(){
  const pp=document.getElementById('propPanel');if(pp)pp.style.display=tab==='prop'?'block':'none';const bp=document.getElementById('btPanel');if(bp)bp.style.display=tab==='bt'?'block':'none'; /* 2026-12-29 카리나 제안 필터 */
  const psd=document.getElementById('propshadows');if(psd&&tab!=='top10')psd.style.display='none'; /* 2026-12-29 카리나 */
  if(tab!=='top10')['groupsums','sizedbooks'].forEach(i=>{const e=document.getElementById(i);if(e)e.style.display='none'}); /* 2026-12-30 Claude: 다른 탭에 남지 않게 */
- $('tbl').style.display=(tab==='prop'||tab==='bt'||tab==='dream')?'none':'';
+ $('tbl').style.display=(tab==='prop'||tab==='bt'||tab==='dream'||tab==='pred')?'none':'';
  const _dd=document.getElementById('dreamteam');if(_dd&&tab!=='dream')_dd.style.display='none';
+ const _pm=document.getElementById('predmarket');if(_pm&&tab!=='pred')_pm.style.display='none'; /* 2026-12-30 카리나 예측시장 */
  if(tab==='dream'){$('filters').style.display='none';$('live').style.display='none';const _tp=document.getElementById('top10pass');if(_tp)_tp.style.display='none';renderDream();return}
+ if(tab==='pred'){$('filters').style.display='none';$('live').style.display='none';const _tp2=document.getElementById('top10pass');if(_tp2)_tp2.style.display='none';const _ts=document.getElementById('top10settings');if(_ts)_ts.style.display='none';renderPred();return} /* 2026-12-30 카리나 예측시장 */
  $('live').style.display=(tab==='live'||tab==='top10'||tab==='passall')?'block':'none';
  if(tab==='live'){renderLive();return}
  const t10s=document.getElementById('top10settings');if(t10s)t10s.style.display=tab==='top10'?'block':'none';
@@ -1080,6 +1082,102 @@ document.getElementById('propPanel').addEventListener('click',e=>{const b=e.targ
 /* 2026-12-26 카리나: 장부 로드 재시도. 예전엔 일시 실패 한 번에 표를 지우고 통과한정까지 옛 데이터로 멈췄다(사용자 스크린샷 14:51) */
 async function fetchJsonRetry(url){let e;for(let i=0;i<3;i++){try{const r=await fetch(url+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json()}catch(err){e=err;await new Promise(s=>setTimeout(s,800*(i+1)))}}throw e}
 function loadWarn(el,msg){if(!el)return;let w=el.querySelector('.loadwarn');if(!w){w=document.createElement('div');w.className='loadwarn neg';el.prepend(w)}w.textContent=msg}
+
+/* 2026-12-30 카리나: 🔮 예측시장(폴리마켓) 전문지갑 탭.
+   데이터: pred_wallets.json (카테고리 9개 × 지갑 10개, 확정 시장 성적 + 현재 베팅 상위20).
+   수집은 VM에서 하루 2회 실행해 PC로 전송한다(PC 한국 IP는 폴리마켓 451 차단).
+   8510 정적·8541 허용목록·공개본 복사본 모두 같은 상대경로 JSON을 읽으므로 임베드하지 않는다
+   (540KB를 HTML에 넣으면 전 탭 로딩이 무거워지고 갱신마다 HTML을 고쳐야 함). 탭 열 때만 fetch.
+   성적은 확정 시장만, 카피 매매가 아니라 신호용이다. 유형 필터·정렬·합계 재계산은
+   기존 SF 레이어를 쓰되, 표 설정(_sfConfig)과 행 유형(data-sf-*)으로 전문/적중유형/배지를 넘긴다. */
+const PRED_CATS=[['politics','정치'],['sports','스포츠'],['crypto','크립토'],['finance','금융'],['tech','테크'],['culture','문화'],['esports','이스포츠'],['mentions','멘션'],['weather','날씨']];
+let PRED_CAT='politics';
+try{const _pc=sessionStorage.getItem('hl-explorer-pred-cat');if(PRED_CATS.some(c=>c[0]===_pc))PRED_CAT=_pc}catch(e){}
+let PRED_DATA=null;
+const predCatKo=k=>(PRED_CATS.find(c=>c[0]===k)||[])[1]||(k==='unknown'?'미분류':k);
+function predSpecialty(w){
+ const bd=w.category_breakdown||{};let best=null;
+ for(const k of Object.keys(bd)){const v=bd[k];if(!best||v.markets>best.markets)best={cat:k,markets:v.markets,hit:v.hit_rate_profit,pnl:v.pnl}}
+ const basis=w.breakdown_basis_markets||0;
+ return best?{cat:best.cat,share:basis?best.markets/basis:null,markets:best.markets,hit:best.hit,pnl:best.pnl}:{cat:w.category,share:null,markets:null,hit:null,pnl:null};
+}
+function predBadges(w){
+ const b=[];
+ if((w.realized_pnl_resolved||0)>=1e6)b.push('🐋대형수익');
+ if(w.avg_entry_price!=null&&w.avg_entry_price<0.35)b.push('📉저진입가');
+ if((w.current_bets_count||0)>=20)b.push('🔥베팅많음');
+ if(w.truncated)b.push('⚠️표본절단');
+ if(w.resolved_markets>=300&&w.avg_entry_price>=0.45&&w.avg_entry_price<=0.55&&w.hit_rate_profit>=0.45&&w.hit_rate_profit<=0.55)b.push('⚖️MM의심');
+ return b;
+}
+const predHitType=w=>w.hit_rate_profit>=0.6?'고적중':w.hit_rate_profit>=0.45?'중적중':'저적중';
+const predPct=v=>v==null?'–':(v*100).toFixed(1)+'%';
+function predTotalRow(ws,filtered){
+ const hit=wAvg(ws,x=>x.hit_rate_profit,x=>x.resolved_markets);
+ const entry=wAvg(ws,x=>x.avg_entry_price,x=>x.resolved_positions);
+ const pnl=sumBy(ws,x=>x.realized_pnl_resolved);
+ const bets=sumBy(ws,x=>x.current_bets_count);
+ const betVal=sumBy(ws,x=>(x.current_bets||[]).reduce((a,b)=>a+(b.value_usd||0),0));
+ return `<tr class="total-row" title="${filtered?'필터 적용 · ':''}표시된 ${ws.length}개 지갑 합산 · 적중률은 확정 시장 수 가중평균 · 평균 진입가는 확정 포지션 수 가중평균 · 현재 베팅 가치는 지갑별 상위20 합이라 전체 가치가 아님"><td style="text-align:left">합계${filtered?` <span style="color:var(--mut);font-size:11px">필터 ${ws.length}행 기준</span>`:''}</td><td>–</td><td>${fmtN(sumBy(ws,x=>x.resolved_markets))}개</td><td>${predPct(hit)}</td><td>${entry==null?'–':entry.toFixed(3)}</td><td class="${cls(pnl)}">${fmt$(pnl)}</td><td>${fmtN(bets)}건 · 상위20 ${fmt$(betVal)}</td></tr>`;
+}
+async function renderPred(){
+ let pd=document.getElementById('predmarket');
+ if(!pd){pd=document.createElement('div');pd.id='predmarket';$('tbl').after(pd)}
+ if(tab!=='pred'){pd.style.display='none';return}
+ pd.style.display='block';
+ if(!PRED_DATA){
+  pd.innerHTML='<p style="color:var(--mut)">🔮 예측시장 지갑 불러오는 중…</p>';
+  try{PRED_DATA=await fetchJsonRetry('pred_wallets.json')}
+  catch(e){pd.innerHTML='<p style="color:var(--mut)">🔮 예측시장 데이터를 불러오지 못했습니다. 새로고침 버튼으로 다시 시도하세요.</p>';return}
+  if(tab!=='pred'){pd.style.display='none';return}
+ }
+ const d=PRED_DATA,m=d.meta||{};
+ const cat=(d.categories||{})[PRED_CAT]||{wallets:[]};
+ const ws=cat.wallets||[];
+ const asof=String(m.generated_at_kst||'').replace('T',' ').slice(0,16);
+ const catBtns=PRED_CATS.map(([k,ko])=>`<button type="button" data-predcat="${k}" class="${k===PRED_CAT?'on':''}" style="border-radius:12px">${ko}</button>`).join('');
+ const rows=ws.map(w=>{
+  const sp=predSpecialty(w),badges=predBadges(w);
+  const bets=w.current_bets||[];
+  const betVal=bets.reduce((a,b)=>a+(b.value_usd||0),0);
+  const top=bets[0];
+  const name=(w.name&&!/^0x[0-9a-fA-F]{40}$/.test(w.name))?w.name:short(w.wallet||'');
+  const search=escHtml((w.name||'')+' '+(w.wallet||'')+' '+predCatKo(sp.cat)+' '+bets.slice(0,5).map(b=>b.title).join(' '));
+  const detail=bets.length?bets.map(b=>`<div style="display:flex;gap:8px;flex-wrap:wrap;padding:4px 0;border-bottom:1px solid var(--line);font-size:12.5px"><span style="flex:1 1 320px;text-align:left;white-space:normal">${b.event_slug?`<a href="https://polymarket.com/event/${escHtml(b.event_slug)}" target="_blank" rel="noopener">${escHtml(b.title||'')}</a>`:escHtml(b.title||'')} <b>${escHtml(b.outcome||'')}</b></span><span>진입 ${b.avg_price!=null?b.avg_price.toFixed(3):'–'} → 현재 ${b.current_price!=null?b.current_price.toFixed(3):'–'}</span><span>가치 ${fmt$(b.value_usd)}</span><span class="${cls(b.unrealized_pnl)}">미실현 ${fmt$(b.unrealized_pnl)}</span><span style="color:var(--mut)">마감 ${escHtml(b.end_date||'–')}</span></div>`).join('')
+   +((w.current_bets_count||0)>bets.length?`<div style="color:var(--mut);font-size:12px;padding-top:4px">가치순 상위 ${bets.length}개만 표시 (전체 ${fmtN(w.current_bets_count)}건)</div>`:'')
+   :'<div style="color:var(--mut)">현재 베팅 없음</div>';
+  return `<tr class="rowp" data-addr="${escHtml(w.wallet||'')}" data-sf-speed="${escHtml(predCatKo(sp.cat))}" data-sf-dir="${predHitType(w)}" data-sf-badges="${escHtml(badges.join(','))}" data-search="${search}" title="클릭하면 현재 베팅 상세" style="cursor:pointer">`
+   +`<td style="text-align:left;white-space:normal"><a href="https://polymarket.com/profile/${escHtml(w.wallet||'')}" target="_blank" rel="noopener"><b>${escHtml(name)}</b></a>${badges.length?' '+badges.map(b=>`<span style="display:inline-block;padding:1px 7px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:11px;font-weight:700;white-space:nowrap">${b}</span>`).join(' '):''}<br><span class="mono" style="color:var(--mut);font-size:11px">${escHtml(short(w.wallet||''))} · ${predCatKo(PRED_CAT)} 보드 #${w.board?w.board.rank:'–'} · 보드 수익 ${fmt$(w.board?w.board.pnl:null)}</span></td>`
+   +`<td title="최근 확정 ${fmtN(w.breakdown_basis_markets)}시장 태그 분류 1위 · 분류 커버리지 ${predPct(w.category_coverage)} (휴리스틱이라 미분류·오분류 가능)">${predCatKo(sp.cat)}${sp.share!=null?` ${Math.round(sp.share*100)}%`:''}<br><span style="color:var(--mut);font-size:11px">${sp.markets!=null?fmtN(sp.markets)+'시장 · 적중 '+predPct(sp.hit):'분해 자료 없음'}</span></td>`
+   +`<td title="확정 포지션 ${fmtN(w.resolved_positions)}개${w.truncated?' · 닫힌 포지션 상한(최근 1000행)에 걸려 최근 구간 통계만':''}">${fmtN(w.resolved_markets)}개${w.truncated?' ⚠️':''}</td>`
+   +`<td title="확정 시장 중 이익 비율 · 이긴 쪽 비율 ${predPct(w.winning_side_rate)}">${predPct(w.hit_rate_profit)}<br><span style="color:var(--mut);font-size:11px">앞 ${predPct(w.first_half&&w.first_half.hit_rate_profit)} / 뒤 ${predPct(w.second_half&&w.second_half.hit_rate_profit)}</span></td>`
+   +`<td title="확정 포지션 평균 진입가(주수 가중). 낮을수록 싼 쪽(낮은 확률 쪽)을 많이 샀다는 뜻이라 적중률이 낮아도 이익일 수 있음">${w.avg_entry_price==null?'–':w.avg_entry_price.toFixed(3)}</td>`
+   +`<td class="${cls(w.realized_pnl_resolved)}" title="확정 시장 실현손익 합계 (미확정 베팅 제외)">${fmt$(w.realized_pnl_resolved)}</td>`
+   +`<td style="white-space:normal" title="${escHtml(bets.slice(0,3).map(b=>b.title+' '+b.outcome+' 현재 '+(b.current_price!=null?b.current_price.toFixed(3):'–')).join(' / '))}">${fmtN(w.current_bets_count)}건${bets.length?` · 상위${bets.length} ${fmt$(betVal)}`:''}${top?`<br><span style="color:var(--mut);font-size:11px">최대: ${escHtml(String(top.title||'').slice(0,60))} ${escHtml(top.outcome||'')} 현재 ${top.current_price!=null?top.current_price.toFixed(3):'–'}</span>`:''}</td></tr>`
+   +`<tr class="sf-detail" data-open="0" style="display:none"><td colspan="7" style="text-align:left;white-space:normal;background:var(--card)"><b>${escHtml(name)} 현재 베팅</b> <span style="color:var(--mut);font-size:12px">미확정이라 위 성적에 안 들어감 · 유동성/청산 가능성 미검증</span>${detail}</td></tr>`;
+ }).join('');
+ pd.innerHTML=`<div class="note" style="margin:18px 0 12px"><b>🔮 예측시장 전문지갑 (폴리마켓)</b> · 데이터 기준 ${escHtml(asof||'확인 불가')} · 하루 2회 갱신 (VM 수집 → PC 전송, 공개본은 시간당 스냅샷) · 카테고리별 전기간 수익 리더보드 상위 후보 중 확정 시장 ${fmtN(m.min_resolved_markets)}개 이상 ${fmtN(m.select_per_cat)}명${m.failure_count?` · <span class="neg">수집 실패 ${fmtN(m.failure_count)}건 (일부 분류 누락 가능)</span>`:''}${m.aborted_429?' · <span class="neg">429로 중단된 부분 수집</span>':''}<br>`
+  +`<span style="color:var(--mut)">왜·무슨 의미: 카테고리마다 꾸준히 맞혀 온 지갑이 지금 뭘 들고 있는지 보는 <b>신호용</b> 화면입니다. <b>카피 매매가 아닙니다</b> — 따라 살 때는 이미 가격에 반영됐을 수 있고(선반영), 정보 우위 지갑은 우리가 볼 때 늦습니다. 성적(적중률·평균 진입가·실현수익)은 <b>확정 시장만</b>으로 계산하고 현재 베팅은 성적에 안 들어갑니다. 리더보드 상위만 후보라 <b>생존편향</b>이 크고(죽은 지갑 제외) 과거 수익이 미래를 보장하지 않습니다. 마켓메이커/양방향 지갑(⚖️MM의심: 확정 300시장 이상·진입가 0.45~0.55·적중률 45~55%)은 적중률 해석이 다르고, ⚠️표본절단은 최근 닫힌 포지션 1000행만 통계입니다. 전문 카테고리는 최근 확정 200시장 태그 분류 1위(휴리스틱, 미분류·오분류 가능)입니다. 유형 필터: 전문=분해 1위 카테고리, 적중유형 고≥60%·중 45~60%·저&lt;45%(저적중이어도 저진입가면 이익 가능), 배지 🐋대형수익 실현 $1M 이상·📉저진입가 0.35 미만·🔥베팅많음 현재 20건 이상. 행을 클릭하면 현재 베팅 상세가 열립니다.</span></div>`
+  +`<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px">${catBtns}</div>`
+  +`<div style="overflow-x:auto"><table id="predTbl" class="t-top10" style="width:100%"><colgroup><col style="width:24%"><col style="width:13%"><col style="width:10%"><col style="width:13%"><col style="width:10%"><col style="width:11%"><col style="width:19%"></colgroup>`
+  +`<tr><th style="text-align:left">지갑</th><th>전문 카테고리</th><th>확정 시장</th><th>적중률</th><th>평균 진입가</th><th>실현수익</th><th>현재 베팅</th></tr>`
+  +predTotalRow(ws,false)+rows+'</table></div>';
+ pd.querySelectorAll('[data-predcat]').forEach(b=>b.onclick=()=>{PRED_CAT=b.dataset.predcat;try{sessionStorage.setItem('hl-explorer-pred-cat',PRED_CAT)}catch(e){}renderPred()});
+ pd.querySelectorAll('tr.rowp').forEach(tr=>tr.onclick=e=>{
+  if(e.target.closest('a'))return;
+  const det=tr.nextElementSibling;
+  if(det&&det.classList.contains('sf-detail')){const open=det.dataset.open==='1';det.dataset.open=open?'0':'1';det.style.display=open?'none':''}
+ });
+ const pt=pd.querySelector('table');
+ if(pt){
+  pt._sfConfig={speedLabel:'전문',speeds:PRED_CATS.map(c=>c[1]).concat(['미분류']),
+   dirLabel:'적중유형',dirs:['고적중','중적중','저적중'],
+   badgeLabel:'배지',badges:['🐋대형수익','📉저진입가','🔥베팅많음','⚠️표본절단','⚖️MM의심','배지없음'],
+   tsorts:[['speed','전문순'],['speedR','전문 역순'],['dir','적중 높은순'],['dirR','적중 낮은순']]};
+  pt._sfTotal=(keys,f)=>predTotalRow(f?ws.filter(w=>keys.has((w.wallet||'').toLowerCase())):ws,f);
+ }
+ if(window.__sfEnhance)window.__sfEnhance();
+}
 /* 2026-12-29 카리나: 제안 섀도우 4개 가동 현황 표 — TOP10 탭 아래(통과한정 표 다음)에 행으로 표시.
    데이터는 prop_*_shadow.json(1분 미러 장부)에서 읽음, 하드코딩 없음. 표시만 추가, 선정·장부 무변경. */
 
@@ -1323,7 +1421,7 @@ function renderExist(){
  $('tbl').innerHTML=h;
  document.querySelectorAll('tr.row').forEach(tr=>tr.onclick=()=>{if(!tr.dataset.addr)return;detail(tr.dataset.addr,r.find(x=>x.name===tr.dataset.name),{row:tr});});loadExistOpen();renderExistShadow();  /* 2026-12-27 카리나: 기존 18개 섀도우 현황 */
 }
-const TABS={dream:'tabDream',cand:'tabCand',exist:'tabExist',live:'tabLive',top10:'tabTop10',passall:'tabPassAll',prop:'tabProp',bt:'tabBt'};  /* 2026-12-27 카리나 */
+const TABS={dream:'tabDream',cand:'tabCand',exist:'tabExist',live:'tabLive',top10:'tabTop10',passall:'tabPassAll',prop:'tabProp',bt:'tabBt',pred:'tabPred'}; /* 2026-12-30 카리나 예측시장 */  /* 2026-12-27 카리나 */
 Object.entries(TABS).forEach(([k,id])=>$(id).onclick=()=>{tab=k;closeDetail();const pd=document.getElementById('top10pass');if(pd&&k!=='top10')pd.style.display='none';const ed=document.getElementById('existshadow');if(ed&&k!=='exist')ed.style.display='none';  /* 2026-12-27 카리나 */Object.values(TABS).forEach(t=>$(t).classList.toggle('on',t===id));render()});
 ['fTier','fOp','fPass','fStar','fAcct','fHold','fWr','fRet','fN','fQ'].forEach(id=>$(id).addEventListener('input',render));
 $('btnSettings').onclick=()=>{const el=$('settings');el.style.display=el.style.display==='block'?'none':'block'};
@@ -1343,6 +1441,7 @@ syncSettingsInputs();applyScreen();
    else if(tab==='passall'){await renderPassAll();}
    else if(tab==='live'){await renderLive();}
    else if(tab==='exist'){renderExist();await renderExistShadow();}
+   else if(tab==='pred'){PRED_DATA=null;await renderPred();} /* 2026-12-30 카리나 예측시장 */
    else{try{sessionStorage.setItem('hl-explorer-tab-restore',tab)}catch(e){}location.reload();return;}
   }catch(e){}
   btn.disabled=false;btn.textContent=old;
@@ -1380,6 +1479,8 @@ syncSettingsInputs();applyScreen();
   return null;
  }
  function rowNick(tr){const c=rowCand(tr);return c&&typeof nickOf==='function'?nickOf(c):null}
+ /* 2026-12-30 카리나: 예측시장 등 HL 닉네임이 없는 표는 행 data-sf-*로 유형을 넘긴다 */
+ function rowType(tr){if(!tr.dataset||!tr.dataset.sfSpeed)return null;return{speed:tr.dataset.sfSpeed,dir:tr.dataset.sfDir||'',badges:(tr.dataset.sfBadges||'').split(',').filter(Boolean)}}
  /* 2026-12-30 카리나: 합계 재계산용 행 키 — 지갑 주소(소문자), 홀딩 표는 코인명 */
  function rowKey(tr){if(tr.dataset&&tr.dataset.addr)return tr.dataset.addr.toLowerCase();const c=rowCand(tr);if(c&&c.addr)return c.addr.toLowerCase();const a=tr.querySelector('td a');return a?a.textContent.trim():null}
  function parseVal(txt){
@@ -1411,6 +1512,7 @@ syncSettingsInputs();applyScreen();
   return td.textContent.trim().startsWith('탈락');
  }
  function tableKey(table,idx){
+  if(table.id)return (typeof tab!=='undefined'?tab:'?')+'#id:'+table.id; /* 2026-12-30 카리나 */
   const ths=[...table.querySelectorAll('tr:first-child th')].map(th=>th.textContent.replace(/[▲▼]/g,'').trim()).join('|');
   return (typeof tab!=='undefined'?tab:'?')+'#'+idx+'#'+ths.slice(0,120);
  }
@@ -1422,7 +1524,7 @@ syncSettingsInputs();applyScreen();
   const body=head?trs.slice(1):trs;
   /* 상세 행은 부모 행과 한 단위로 */
   const units=[];for(const tr of body){
-   if(tr.id==='detailRow'&&units.length)units[units.length-1].push(tr);
+   if((tr.id==='detailRow'||tr.classList.contains('sf-detail'))&&units.length)units[units.length-1].push(tr); /* 2026-12-30 카리나 */
    else units.push([tr]);
   }
   const top=units.filter(u=>isPinnedTop(u[0]));
@@ -1433,6 +1535,14 @@ syncSettingsInputs();applyScreen();
   const match=u=>{
    const tr=u[0];
    if(st.speed||st.dir||st.badge){
+    const rt=rowType(tr); /* 2026-12-30 카리나: data-sf-* 유형 표(예측시장) */
+    if(rt){
+     if(st.speed&&rt.speed!==st.speed)return false;
+     if(st.dir&&rt.dir!==st.dir)return false;
+     if(st.badge==='🏆드림팀'){if(!(typeof DREAM_SET!=='undefined'&&DREAM_SET.has((rowKey(tr)||'').toLowerCase())))return false}
+     else if(st.badge==='배지없음'){if(rt.badges.length)return false}
+     else if(st.badge&&!rt.badges.includes(st.badge))return false;
+    }else{
     const nk=rowNick(tr);
     /* 유형없음: 속도/방향에서 '유형없음' 선택 시에만 포함, 특정 유형 선택 시 제외 */
     if(st.speed==='유형없음'||st.dir==='유형없음'){if(nk)return false}
@@ -1450,16 +1560,17 @@ syncSettingsInputs();applyScreen();
      }
     }
    }
+    }
    if(q){
     const c=rowCand(tr);const nk=c&&typeof nickOf==='function'?nickOf(c):null;
-    const hay=(tr.textContent+' '+(tr.dataset.addr||'')+' '+(c?c.addr+' '+(c.name||'')+' '+((c.top_coins||[]).map(x=>Array.isArray(x)?x[0]:x.coin).join(' ')):'')+' '+(nk?nk.text:'')).toLowerCase();
+    const hay=(tr.textContent+' '+(tr.dataset.addr||'')+' '+(tr.dataset.search||'')+ /* 2026-12-30 카리나 */' '+(c?c.addr+' '+(c.name||'')+' '+((c.top_coins||[]).map(x=>Array.isArray(x)?x[0]:x.coin).join(' ')):'')+' '+(nk?nk.text:'')).toLowerCase();
     if(!hay.includes(q))return false;
    }
    return true;
   };
   for(const u of mid.concat(bottom)){
    const ok=match(u);if(ok)visible++;
-   u.forEach(tr=>{const dv=ok?'':'none';if(tr.style.display!==dv)tr.style.display=dv});
+   u.forEach(tr=>{const dv=!ok?'none':(tr.classList.contains('sf-detail')&&tr.dataset.open!=='1'?'none':'');if(tr.style.display!==dv)tr.style.display=dv}); /* 2026-12-30 카리나: 접힌 상세 행 유지 */
   }
   top.forEach(u=>u.forEach(tr=>{if(tr.style.display!=='')tr.style.display=''}));
   /* 2026-12-30 카리나: 필터 변경 시 총합도 보이는 행 기준으로 재계산 (사용자 지시 "필터 변경시 총합도 변경되게").
@@ -1473,7 +1584,9 @@ syncSettingsInputs();applyScreen();
     if(top[0][0].innerHTML!==html)top[0][0].innerHTML=html;}catch(e){}
   }
   if(st.tsort){
-   const rank=u=>{const nk=rowNick(u[0]);if(!nk)return [9,9];
+   const _cfg=table._sfConfig||{}; /* 2026-12-30 카리나 */
+   const rank=u=>{const rt=rowType(u[0]);if(rt){const si=(_cfg.speeds||[]).indexOf(rt.speed),di=(_cfg.dirs||[]).indexOf(rt.dir);return [si<0?9:si,di<0?9:di]}
+    const nk=rowNick(u[0]);if(!nk)return [9,9];
     return [SPEED_RANK[nickSpeed(nk)]??9,DIR_RANK[nickDir(nk)]??9]};
    const cmp=(A,B)=>{const a=rank(A),b=rank(B);
     if(st.tsort==='speed')return a[0]-b[0]||a[1]-b[1];
@@ -1515,6 +1628,7 @@ syncSettingsInputs();applyScreen();
  }
  function makeBar(table,key,wallet){
   const st=sfState(key);
+  const cfg=table._sfConfig||{}; /* 2026-12-30 카리나: 표별 유형 라벨/옵션 (예측시장 전문/적중유형) */
   const bar=document.createElement('div');
   bar.className='sf-bar';bar.dataset.sfFor=key;
   bar.style.cssText='display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0;font-size:12px';
@@ -1536,10 +1650,10 @@ syncSettingsInputs();applyScreen();
     sel.addEventListener('change',()=>{fn(sel.value);sfSave();applyTable(table,key)});
     lab.appendChild(sel);bar.appendChild(lab);return sel;
    };
-   bar._sfSpeed=mkSel('속도',[...SPEEDS,'유형없음'],st.speed,v=>st.speed=v);
-   bar._sfDir=mkSel('방향',[...DIRS,'유형없음'],st.dir,v=>st.dir=v);
-   bar._sfBadge=mkSel('배지',[...BADGES,'배지없음'],st.badge,v=>st.badge=v);
-   bar._sfTsort=mkSel('유형순 정렬',[['speed','속도순 느린→빠른'],['speedR','속도순 빠른→느린'],['dir','방향순 롱→양→숏'],['dirR','방향순 숏→양→롱']],st.tsort,v=>{st.tsort=v;if(v)st.col=-1});
+   bar._sfSpeed=mkSel(cfg.speedLabel||'속도',cfg.speeds||[...SPEEDS,'유형없음'],st.speed,v=>st.speed=v);
+   bar._sfDir=mkSel(cfg.dirLabel||'방향',cfg.dirs||[...DIRS,'유형없음'],st.dir,v=>st.dir=v);
+   bar._sfBadge=mkSel(cfg.badgeLabel||'배지',cfg.badges||[...BADGES,'배지없음'],st.badge,v=>st.badge=v);
+   bar._sfTsort=mkSel('유형순 정렬',cfg.tsorts||[['speed','속도순 느린→빠른'],['speedR','속도순 빠른→느린'],['dir','방향순 롱→양→숏'],['dirR','방향순 숏→양→롱']],st.tsort,v=>{st.tsort=v;if(v)st.col=-1});
   }
   const cnt=document.createElement('span');cnt.className='sf-cnt';cnt.style.color='var(--mut)';bar.appendChild(cnt);
   const btn=document.createElement('button');btn.type='button';btn.textContent='초기화';
@@ -1575,7 +1689,7 @@ syncSettingsInputs();applyScreen();
     const key=tableKey(table,idx);
     const st=sfState(key);
     const rows=[...table.querySelectorAll('tr')].slice(1);
-    const wallet=rows.some(tr=>rowNick(tr));
+    const wallet=rows.some(tr=>rowNick(tr)||rowType(tr)); /* 2026-12-30 카리나 */
     if(!wallet){st.speed='';st.dir='';st.badge='';st.tsort=''}
     /* 필터 바: 표를 감싼 가로 스크롤 div 앞에 (바 자체는 스크롤 안 타게) */
     let bar=document.querySelector('.sf-bar[data-sf-for="'+CSS.escape(key)+'"]');
@@ -1622,5 +1736,5 @@ syncSettingsInputs();applyScreen();
 
 render();loadTop10();
 /* 2026-12-29 카리나: #prop 해시로 제안 필터 탭 바로 열기 */
-if(location.hash==='#dream')$('tabDream').click();if(location.hash==='#prop')$('tabProp').click();if(location.hash==='#bt')$('tabBt').click();
+if(location.hash==='#dream')$('tabDream').click();if(location.hash==='#prop')$('tabProp').click();if(location.hash==='#bt')$('tabBt').click();if(location.hash==='#pred')$('tabPred').click(); /* 2026-12-30 카리나 예측시장 */
 </script><script>(function(){function cur(){return document.documentElement.getAttribute('data-theme')||'system'}function paint(){document.querySelectorAll('[data-theme-btn]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-theme-btn')===cur())})}document.querySelectorAll('[data-theme-btn]').forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-theme-btn');document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('hl-explorer-hub-theme',t)}catch(e){}paint();})});paint();})();</script></body></html>
