@@ -166,7 +166,7 @@ tr.total-row td,tr.exist-total td{background:color-mix(in srgb,var(--acc,#0052cc
 tr.total-row .sub,tr.exist-total .sub{display:block;color:var(--mut);font-size:11px;font-weight:600}
 </style></head><body><div class="topbar"><div class="topbar-in"><span class="bobos-logo"><span class="bobos-big"><span class="bobos-grad">BOBOS</span><span class="bobos-slash">/</span></span><span class="bobos-under"><span class="bobos-line"></span><span class="bobos-sys2">SYSTEMS</span></span></span><span class="sp"></span><a href="https://bobos7707.github.io/bobos-hub/">BOBOS Hub</a><span class="theme-seg" role="group" aria-label="화면 모드"><button type="button" data-theme-btn="light">라이트</button><button type="button" data-theme-btn="dark">다크</button><button type="button" data-theme-btn="system">시스템</button></span></div></div><div class="wrap">
 <section class="hero"><div class="eyebrow">HYPERLIQUID · WALLET EXPLORER</div><h1>하리 지갑 탐색기</h1>
-<div class="sub">하이퍼리퀴드 리더보드 스크리닝 후보를 우리 판정 기준(건당 수익률·앞/뒤 절반·보유시간·승률)으로 필터링 · 2026-12-22 스크리닝 · 과거 성적으로 고른 생존자 편향 있음, 전방 섀도우 검증 전 실매매 근거 아님 · 후보 데이터 최종 업데이트 2026-12-30 01:43 (4시간마다 자동 갱신) · 최근거래·승률 1/7/14/30일도 같은 회차 수집 기준 — 최근거래는 마지막 체결 시점과 최근 7일 체결 건수, 승률은 청산 체결 기준이고 괄호는 청산 건수, 총이익은 건당 $100 고정</div><div class="updated">최종 업데이트 <b>2026-12-30 03:06</b> · 장부 2026-12-30 03:06 · 공개 스냅샷 · 자동 갱신</div></section>
+<div class="sub">하이퍼리퀴드 리더보드 스크리닝 후보를 우리 판정 기준(건당 수익률·앞/뒤 절반·보유시간·승률)으로 필터링 · 2026-12-22 스크리닝 · 과거 성적으로 고른 생존자 편향 있음, 전방 섀도우 검증 전 실매매 근거 아님 · 후보 데이터 최종 업데이트 2026-12-30 01:43 (4시간마다 자동 갱신) · 최근거래·승률 1/7/14/30일도 같은 회차 수집 기준 — 최근거래는 마지막 체결 시점과 최근 7일 체결 건수, 승률은 청산 체결 기준이고 괄호는 청산 건수, 총이익은 건당 $100 고정</div><div class="updated">최종 업데이트 <b>2026-12-30 03:11</b> · 장부 2026-12-30 03:14 · 공개 스냅샷 · 자동 갱신</div></section>
 <div class="note"><b>2026-12-23 추가 조사</b><br>통과 29개를 모두 체결까지 확인했습니다. 추적 후보 12개, 보류 10개, 제외 의견 7개입니다. 추적 장부에는 그중 7개를 담았습니다. 표본 부족으로 미통과였던 스윙 지갑 13개도 체결로 다시 계산해 3개를 더 담았습니다(장부 총 10개). 의견은 통과 기준과 별개이고, 가상 추적을 해볼 만하다는 뜻이지 실매매 근거가 아닙니다.</div>
 <div class="kpis" id="kpis"></div>
 <div class="tabs"><button id="tabCand">스크리닝 후보</button><button id="tabExist">기존 18개</button><button id="tabLive">추적 장부</button><button id="tabTop10" class="on">🏆 TOP10 섀도우</button> <!-- 2026-12-28 카리나: 새로고침 기본 탭 TOP10 --><button id="tabPassAll">🟢 통과 전체 섀도우</button><button id="tabProp">🧪 제안 필터</button><button id="tabBt">📜 백테 기록</button><span style="margin-left:auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap"><label style="color:var(--mut);font-size:12px" title="지갑 닉네임 표시 방식: 유형(속도+방향+배지)으로 만든 닉네임을 주소와 함께/닉네임만/주소만 중 선택. 선택은 이 브라우저에 저장됩니다">닉네임 <select id="nickMode" title="닉네임 표시 방식 선택 (저장됨)"><option value="both">닉네임+주소</option><option value="nick">닉네임만</option><option value="addr">주소만</option></select></label><button id="btnRefresh" type="button" title="현재 탭 데이터를 다시 불러옵니다 (섀도우 탭은 장부 JSON 재조회, 후보 탭은 페이지 새로고침 후 탭 유지)">🔄 새로고침</button></span></div>
@@ -238,7 +238,30 @@ tr.total-row .sub,tr.exist-total .sub{display:block;color:var(--mut);font-size:1
 .prop-btns button:hover{border-color:var(--acc)}
 .prop-btns button.primary{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
 .prop-btns button:disabled{opacity:.45;cursor:not-allowed}
-.prop-prev{display:none;font-size:12px;line-height:1.7;border-top:1px solid var(--line);padding-top:8px;word-break:break-all}
+/* 2026-12-30 카리나: 제안 미리보기 시인성 — 12px 줄글을 비교 카드로 (표시만, 계산 무변경) */
+.prop-prev{display:none;border-top:1px solid var(--line);padding-top:12px}
+.pv-title{font-size:16px;font-weight:800;margin:8px 0}
+.pv-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:8px 0}
+.pv-stat{background:var(--bg,#f7f8fa);border:1px solid var(--line);border-radius:12px;padding:8px 12px;min-width:0}
+.pv-stat .lb{font-size:12px;color:var(--mut);font-weight:700}
+.pv-stat .vals{font-size:14px;color:var(--mut);white-space:nowrap}
+.pv-stat .big{font-size:20px;font-weight:800;color:var(--tx)}
+.pv-diff{display:inline-block;padding:0 8px;border-radius:999px;font-size:12px;font-weight:800;margin-left:4px;vertical-align:2px}
+.pv-diff.good{color:#067647;background:#ECFDF3;border:1px solid #ABEFC6}
+.pv-diff.bad{color:#B42318;background:#FEF3F2;border:1px solid #FECDCA}
+.pv-diff.same{color:var(--mut);border:1px solid var(--line)}
+.pv-members{display:flex;flex-direction:column;gap:4px;margin:8px 0}
+.pv-m{display:flex;gap:8px;align-items:baseline;font-size:14px;padding:4px 8px;border-radius:8px;flex-wrap:wrap}
+.pv-m:nth-child(odd){background:var(--bg,#f7f8fa)}
+.pv-m .rk{font-weight:800;min-width:24px}
+.pv-m .ret{font-weight:800;margin-left:auto;white-space:nowrap}
+.pv-new{color:#067647;background:#ECFDF3;border:1px solid #ABEFC6;border-radius:999px;padding:0 8px;font-size:12px;font-weight:800}
+.pv-note{color:var(--mut);font-size:12px;line-height:1.6;margin-top:8px}
+.pv-change{font-size:14px;font-weight:700;margin:8px 0}
+/* 2026-12-30 카리나: 백테 기록 표 모바일 잘림 — 가로 스크롤 래퍼+최소너비+줄바꿈 */
+.bt-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px}
+.bt-scroll table{min-width:880px}
+.bt-scroll td,.bt-scroll th{word-break:keep-all;overflow-wrap:anywhere}
 .prop-msg{font-size:14px;margin:0 0 16px;min-height:20px}
 
 /* 2026-12-30 카리나: 운영 상태 줄글 -> 표 (사용자 지적 "눈에 잘 안 띄고 구분이 잘안되") */
@@ -850,27 +873,57 @@ function propPool(cfg,passOnly,winMin){const now=Date.now();let manipN=0;
  pool.forEach(x=>x._score=cfg.w_ret*rRet.get(x.addr)+cfg.w_win*rWin.get(x.addr)+cfg.w_act*(rLast.get(x.addr)+rD7.get(x.addr))/2);
  pool.sort((a,b)=>a._score-b._score);
  return{poolN:pool.length,manipN,top:pool.slice(0,cfg.top_n)}}
-function propTopLine(label,r){const cur=[...TOP10_RANK.keys()];
+/* 2026-12-30 카리나: 미리보기 비교 카드 — 현재값→미리보기값+차이, 숫자 계산은 기존 propPool 그대로 */
+function pvDiff(cur,next,unit,goodUp){if(cur==null||next==null)return '';
+ const d=next-cur;if(!d)return '<span class="pv-diff same">변화 없음</span>';
+ const good=goodUp==null?null:(goodUp?d>0:d<0);
+ return '<span class="pv-diff '+(good==null?'same':good?'good':'bad')+'">'+(d>0?'▲ +':'▼ ')+fmtN(Math.abs(d))+(unit||'')+'</span>'}
+function pvStat(lb,cur,next,unit,goodUp){return '<div class="pv-stat"><div class="lb">'+lb+'</div><div class="vals">'
+ +(cur==null?'<span class="big">'+fmtN(next)+'</span>'+(unit||'')
+   :fmtN(cur)+(unit||'')+' → <span class="big">'+fmtN(next)+'</span>'+(unit||'')+pvDiff(cur,next,unit,goodUp))+'</div></div>'}
+function pvAvgRet(r){return r.top.length?r.top.reduce((a,x)=>a+(x.ret_per||0),0)/r.top.length:null}
+function propTopLine(label,r,curR){const cur=[...TOP10_RANK.keys()];
  const addrs=r.top.map(x=>x.addr.toLowerCase());
  const entered=cur.length?addrs.filter(x=>!cur.includes(x)).length:null;
- return '<b>'+label+'</b> 자격 '+fmtN(r.poolN)+'개'+(r.manipN?' · 승률조작 제외 '+fmtN(r.manipN)+'개':'')+(entered!=null?' · 현재 TOP10 멤버와 교체 '+entered+'개':'')+'<br>'
-  +r.top.map((x,i)=>(i+1)+'. <span class="mono">'+short(x.addr)+'</span> 건당 '+fmtP(x.ret_per)+' · 30일승률 '+x.w30rate.toFixed(0)+'%').join(' &nbsp; ')}
+ const avg=pvAvgRet(r),curAvg=curR?pvAvgRet(curR):null;
+ const stats=pvStat('자격 풀',curR?curR.poolN:null,r.poolN,'개',null)
+  +pvStat('선정 인원',curR?curR.top.length:null,r.top.length,'명',null)
+  +'<div class="pv-stat"><div class="lb">선정 평균 건당</div><div class="vals">'
+  +(curAvg==null?'<span class="big">'+fmtP(avg)+'</span>'
+    :fmtP(curAvg)+' → <span class="big">'+fmtP(avg)+'</span>'
+     +(avg!=null&&curAvg!=null?'<span class="pv-diff '+(avg>curAvg?'good':avg<curAvg?'bad':'same')+'">'+(avg===curAvg?'변화 없음':(avg>curAvg?'▲ +':'▼ ')+Math.abs(avg-curAvg).toFixed(2)+'%p')+'</span>':''))
+  +'</div></div>'
+  +(entered!=null?pvStat('현재 멤버와 교체',null,entered,'개',null):'')
+  +(r.manipN?pvStat('승률조작 제외',null,r.manipN,'개',null):'');
+ const members=r.top.map((x,i)=>'<div class="pv-m"><span class="rk">'+(i+1)+'.</span><span class="mono">'+short(x.addr)+'</span>'
+  +(cur.length&&!cur.includes(x.addr.toLowerCase())?'<span class="pv-new">신규 진입</span>':'')
+  +'<span class="ret '+(x.ret_per>0?'pos':x.ret_per<0?'neg':'')+'">건당 '+fmtP(x.ret_per)+'</span>'
+  +'<span style="color:var(--mut);font-size:12px">30일승률 '+x.w30rate.toFixed(0)+'%</span></div>').join('');
+ return '<div class="pv-title">'+label+'</div><div class="pv-stats">'+stats+'</div><div class="pv-members">'+members+'</div>'}
 function propPreview(id){const p=PROP.find(x=>x.id===id);if(!p)return;
  PROP_STATE.selected=id;propSave(true);
  document.querySelectorAll('.prop-card').forEach(el=>el.classList.toggle('sel',el.dataset.id===id));
  const box=document.getElementById('propPrev-'+id);if(!box)return;
- const caveat='<br><span style="color:var(--mut)">화면 데이터 기준 미리보기입니다. 장부는 바뀌지 않습니다. 미실현 가중치는 실제 재선정 때 새로 조회하므로 미리보기 순위에는 빠져 있습니다.</span>';
+ const caveat='<div class="pv-note">화면 데이터 기준 미리보기입니다. 장부는 바뀌지 않습니다. 미실현 가중치는 실제 재선정 때 새로 조회하므로 미리보기 순위에는 빠져 있습니다. 동결 중 적용하면 대조 시험이 깨집니다.</div>';
  let h='';
- if(id==='base'){h=propTopLine('🏆 TOP10 현행',propPool(T10_CFG,false,null))+'<br>'+propTopLine('✅ 통과한정 현행',propPool(T10_CFG,true,null))}
+ if(id==='base'){h=propTopLine('🏆 TOP10 현행',propPool(T10_CFG,false,null),null)+propTopLine('✅ 통과한정 현행',propPool(T10_CFG,true,null),null)}
  else if(id==='win50'){const before=DATA.cand.filter(c=>propPass(c,0)).length,after=DATA.cand.filter(c=>propPass(c,50)).length;
-  h='<b>화면 통과 수</b> 승률 하한 없음 '+fmtN(before)+'개 → 50% 하한 '+fmtN(after)+'개<br>'+propTopLine('✅ 통과한정 (승률 50% 하한)',propPool(T10_CFG,true,50))}
+  h='<div class="pv-title">화면 통과 수</div><div class="pv-stats">'+pvStat('통과 지갑',before,after,'개',null)+'</div>'
+   +propTopLine('✅ 통과한정 (승률 50% 하한)',propPool(T10_CFG,true,50),propPool(T10_CFG,true,null))}
  else if(p.kind==='server'){const cfg={...T10_CFG,...p.cfg};
-  h='<b>변경</b> '+propCfgDiff(cfg)+'<br>'+propTopLine('🏆 TOP10 미리보기',propPool(cfg,false,null))+'<br>'+propTopLine('✅ 통과한정 미리보기',propPool(cfg,true,null))}
+  h='<div class="pv-change">변경: '+propCfgDiff(cfg)+'</div>'
+   +propTopLine('🏆 TOP10 미리보기',propPool(cfg,false,null),propPool(T10_CFG,false,null))
+   +propTopLine('✅ 통과한정 미리보기',propPool(cfg,true,null),propPool(T10_CFG,true,null))}
  else if(id==='passn'){const cfg={...T10_CFG,...p.previewCfg};
-  h=propTopLine('✅ 통과한정 10명 미리보기',propPool(cfg,true,null))+'<br><span style="color:var(--mut)">통과한정만 줄이는 적용은 지금 구조로 불가능합니다(인원 설정 공유). 둘 다 줄이려면 2번 카드를 적용하세요.</span>'}
- else if(id==='inflow'){h='<b>현재 풀</b> 후보 '+fmtN(DATA.cand.length)+'개 · 화면 통과 '+fmtN(DATA.cand.filter(x=>x.pass).length)+'개<br><span style="color:var(--mut)">유입 상한은 수집 코드 상수라 미리보기 재선정 대상이 아닙니다. 풀을 줄이면 품질 정점(상위 45~100개)에 가까워진다는 제안입니다.</span>'}
+  h=propTopLine('✅ 통과한정 10명 미리보기',propPool(cfg,true,null),propPool(T10_CFG,true,null))
+   +'<div class="pv-note">통과한정만 줄이는 적용은 지금 구조로 불가능합니다(인원 설정 공유). 둘 다 줄이려면 2번 카드를 적용하세요.</div>'}
+ else if(id==='inflow'){h='<div class="pv-title">현재 풀</div><div class="pv-stats">'
+   +pvStat('후보',null,DATA.cand.length,'개',null)+pvStat('화면 통과',null,DATA.cand.filter(x=>x.pass).length,'개',null)+'</div>'
+   +'<div class="pv-note">유입 상한은 수집 코드 상수라 미리보기 재선정 대상이 아닙니다. 풀을 줄이면 품질 정점(상위 45~100개)에 가까워진다는 제안입니다.</div>'}
  else if(id==='swing'){const sw=DATA.cand.filter(x=>x.tier==='swing');
-  h='<b>스윙 티어</b> 후보 '+fmtN(sw.length)+'개 · 화면 통과 '+fmtN(sw.filter(x=>x.pass).length)+'개<br><span style="color:var(--mut)">전방 -1.28%와 뒷절반 +0.91%가 상충해 판정 보류입니다. 미리보기로 결론을 내지 마세요.</span>'}
+  h='<div class="pv-title">스윙 티어</div><div class="pv-stats">'
+   +pvStat('스윙 후보',null,sw.length,'개',null)+pvStat('화면 통과',null,sw.filter(x=>x.pass).length,'개',null)+'</div>'
+   +'<div class="pv-note">전방 -1.28%와 뒷절반 +0.91%가 상충해 판정 보류입니다. 미리보기로 결론을 내지 마세요.</div>'}
  box.innerHTML=h+caveat;box.style.display='block';
  propMsg('미리보기: '+p.no+'번 '+p.title+' (장부 미반영)')}
 async function propApply(id){const p=PROP.find(x=>x.id===id);if(!p)return;
@@ -979,9 +1032,9 @@ function propOpsLine(){const o=PROP_SHADOWS&&PROP_SHADOWS.ops;
 function renderBt(){const p=document.getElementById('btPanel');if(!p)return;
  const fp=v=>v==null?'–':((v>0?'+':'')+v.toFixed(2)+'%');
  let h='<div class="note"><b>📜 백테 기록</b> · 매주 월요일 09:50 자동 백테·재평가 기록이 쌓입니다. 동결(~2027-01-24) 중에는 기록만 하고 적용하지 않습니다. 전방 성적은 제안 섀도우 장부 기준 후속 채움입니다. ⚠️ 과최적화 경고: 폴드·CI·비용2배·상위3제외를 함께 보지 않은 단일 숫자는 채택 근거가 아닙니다.</div>';
- h+='<table><tr><th>날짜</th><th>제안안</th><th>학습 건당</th><th>홀드아웃 건당</th><th>승률</th><th>표본</th><th>전방 성적</th><th>교차검증(폴드/CI/비용2배)</th><th>비고</th></tr>';
+ h+='<div class="bt-scroll"><table><tr><th>날짜</th><th>제안안</th><th>학습 건당</th><th>홀드아웃 건당</th><th>승률</th><th>표본</th><th>전방 성적</th><th>교차검증(폴드/CI/비용2배)</th><th>비고</th></tr>';
  for(const r of [...BT_HISTORY].reverse())h+=`<tr><td>${r.date}</td><td>${r.proposal}</td><td class="${cls(r.train_ret)}">${fp(r.train_ret)}</td><td class="${cls(r.holdout_ret)}"><b>${fp(r.holdout_ret)}</b></td><td>${r.win_rate==null?'–':r.win_rate+'%'}</td><td>${r.n==null?'–':r.n.toLocaleString()}</td><td class="${cls(r.forward_ret)}">${fp(r.forward_ret)}</td><td>${r.cv?`폴드 ${r.cv.fold_pass||'–'} · CI90 ${r.cv.ci90?r.cv.ci90.join('~'):'–'} · 비용2배 ${fp(r.cv.cost2x)}<span class="sub">앞/뒤 ${fp(r.cv.first_half)}/${fp(r.cv.second_half)} · 중앙값 ${fp(r.cv.median)} · 상위3제외 ${fp(r.cv.ex_top3)}</span>`:'–'}</td><td style="text-align:left">${r.note||''}</td></tr>`;
- p.innerHTML=h+'</table>';}
+ p.innerHTML=h+'</table></div>';}
 function renderProp(){const panel=document.getElementById('propPanel');if(!panel)return;
  if(PROP_SHADOWS===null)propShadowsLoad();
  $('filters').style.display='none';
