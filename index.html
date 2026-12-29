@@ -166,7 +166,7 @@ tr.total-row td,tr.exist-total td{background:color-mix(in srgb,var(--acc,#0052cc
 tr.total-row .sub,tr.exist-total .sub{display:block;color:var(--mut);font-size:11px;font-weight:600}
 </style></head><body><div class="topbar"><div class="topbar-in"><span class="bobos-logo"><span class="bobos-big"><span class="bobos-grad">BOBOS</span><span class="bobos-slash">/</span></span><span class="bobos-under"><span class="bobos-line"></span><span class="bobos-sys2">SYSTEMS</span></span></span><span class="sp"></span><a href="https://bobos7707.github.io/bobos-hub/">BOBOS Hub</a><span class="theme-seg" role="group" aria-label="화면 모드"><button type="button" data-theme-btn="light">라이트</button><button type="button" data-theme-btn="dark">다크</button><button type="button" data-theme-btn="system">시스템</button></span></div></div><div class="wrap">
 <section class="hero"><div class="eyebrow">HYPERLIQUID · WALLET EXPLORER</div><h1>하리 지갑 탐색기</h1>
-<div class="sub">하이퍼리퀴드 리더보드 스크리닝 후보를 우리 판정 기준(건당 수익률·앞/뒤 절반·보유시간·승률)으로 필터링 · 2026-12-22 스크리닝 · 과거 성적으로 고른 생존자 편향 있음, 전방 섀도우 검증 전 실매매 근거 아님 · 후보 데이터 최종 업데이트 2026-12-29 21:48 (4시간마다 자동 갱신) · 최근거래·승률 1/7/14/30일도 같은 회차 수집 기준 — 최근거래는 마지막 체결 시점과 최근 7일 체결 건수, 승률은 청산 체결 기준이고 괄호는 청산 건수, 총이익은 건당 $100 고정</div><div class="updated">최종 업데이트 <b>2026-12-30 01:01</b> · 장부 2026-12-30 01:06 · 공개 스냅샷 · 자동 갱신</div></section>
+<div class="sub">하이퍼리퀴드 리더보드 스크리닝 후보를 우리 판정 기준(건당 수익률·앞/뒤 절반·보유시간·승률)으로 필터링 · 2026-12-22 스크리닝 · 과거 성적으로 고른 생존자 편향 있음, 전방 섀도우 검증 전 실매매 근거 아님 · 후보 데이터 최종 업데이트 2026-12-29 21:48 (4시간마다 자동 갱신) · 최근거래·승률 1/7/14/30일도 같은 회차 수집 기준 — 최근거래는 마지막 체결 시점과 최근 7일 체결 건수, 승률은 청산 체결 기준이고 괄호는 청산 건수, 총이익은 건당 $100 고정</div><div class="updated">최종 업데이트 <b>2026-12-30 01:14</b> · 장부 2026-12-30 01:14 · 공개 스냅샷 · 자동 갱신</div></section>
 <div class="note"><b>2026-12-23 추가 조사</b><br>통과 29개를 모두 체결까지 확인했습니다. 추적 후보 12개, 보류 10개, 제외 의견 7개입니다. 추적 장부에는 그중 7개를 담았습니다. 표본 부족으로 미통과였던 스윙 지갑 13개도 체결로 다시 계산해 3개를 더 담았습니다(장부 총 10개). 의견은 통과 기준과 별개이고, 가상 추적을 해볼 만하다는 뜻이지 실매매 근거가 아닙니다.</div>
 <div class="kpis" id="kpis"></div>
 <div class="tabs"><button id="tabCand">스크리닝 후보</button><button id="tabExist">기존 18개</button><button id="tabLive">추적 장부</button><button id="tabTop10" class="on">🏆 TOP10 섀도우</button> <!-- 2026-12-28 카리나: 새로고침 기본 탭 TOP10 --><button id="tabPassAll">🟢 통과 전체 섀도우</button><button id="tabProp">🧪 제안 필터</button></div>
@@ -240,6 +240,36 @@ tr.total-row .sub,tr.exist-total .sub{display:block;color:var(--mut);font-size:1
 .prop-btns button:disabled{opacity:.45;cursor:not-allowed}
 .prop-prev{display:none;font-size:12px;line-height:1.7;border-top:1px solid var(--line);padding-top:8px;word-break:break-all}
 .prop-msg{font-size:14px;margin:0 0 16px;min-height:20px}
+
+/* 2026-12-30 카리나: 운영 상태 줄글 -> 표 (사용자 지적 "눈에 잘 안 띄고 구분이 잘안되") */
+.ops-wrap{margin-top:12px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.ops-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px;border-bottom:1px solid var(--line)}
+.ops-head b{font-size:16px}
+.ops-head .when{color:var(--mut);font-size:12px}
+.ops-chip{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:800;border:1px solid var(--line)}
+.ops-dot{width:9px;height:9px;border-radius:50%;flex:none}
+.ops-ok{color:#067647;border-color:#ABEFC6;background:#ECFDF3}.ops-ok .ops-dot{background:#12B76A}
+.ops-warn{color:#B54708;border-color:#FEDF89;background:#FFFAEB}.ops-warn .ops-dot{background:#F79009}
+.ops-bad{color:#B42318;border-color:#FECDCA;background:#FEF3F2}.ops-bad .ops-dot{background:#F04438}
+.ops-scroll{overflow-x:auto}
+table.ops-table{width:100%;border-collapse:collapse;table-layout:auto;font-size:14px;background:transparent;border:0;border-radius:0}
+table.ops-table th{color:var(--mut);font-size:12px;font-weight:700;text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);cursor:default;white-space:nowrap}
+table.ops-table td{text-align:right;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums;vertical-align:middle}
+table.ops-table th:first-child,table.ops-table td:first-child{text-align:left}
+table.ops-table tr:last-child td{border-bottom:0}
+table.ops-table tr.ops-row-bad td{background:rgba(240,68,56,.07)}
+table.ops-table tr.ops-row-warn td{background:rgba(247,144,9,.06)}
+.ops-name{font-weight:800;font-size:14px}
+.ops-id{color:var(--mut);font-size:11px;font-weight:600;margin-left:6px}
+.ops-num{font-weight:800;font-size:15px}
+.ops-zero{color:var(--mut);opacity:.55}
+.ops-part{color:#B54708;font-weight:800}
+.ops-fail{color:#D92D20;font-weight:900}
+.ops-err{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:800;border:1px solid #FEDF89;color:#B54708;background:#FFFAEB}
+.ops-err.hot{border-color:#FECDCA;color:#B42318;background:#FEF3F2}
+.ops-none{color:var(--mut);font-size:12px}
+.ops-foot{padding:8px 12px;color:var(--mut);font-size:12px;line-height:1.6;border-top:1px solid var(--line)}
+@media(max-width:720px){table.ops-table{font-size:13px}table.ops-table th,table.ops-table td{padding:8px 6px}.ops-hide{display:none}.ops-id{display:none}}
 </style>
 <div id="propPanel" style="display:none"></div>
 <div id="live" class="note" style="display:none"></div>
@@ -829,10 +859,39 @@ function propShadowLine(p){if(!PROP_SHADOW_IDS.includes(p.id))return '';
  return '<br><b>🧪 새 섀도우 추가됨</b> · 등록 '+(v.registered_at||v.started_at||'-')+' · 판정 절단(baseline) '+(v.judgment_cutoff_at||v.baseline_at||'미기록')+' · 멤버 '+(v.member_count??'-')+'명 · 청산 '+(v.total_closed??0)+'/50건'
   +'<br><span style="color:var(--mut)">판정: 대응 기준선 같은 기간 비용후 건당 차이&gt;0 + 건당 양수·앞/뒤 플러스·상위3 제외 양수 · 다중비교 주의</span>'}
 function propOpsLine(){const o=PROP_SHADOWS&&PROP_SHADOWS.ops;
- let h='<br><span style="color:var(--mut)">에러 로그: PC hl-server/logs/ops-YYYYMMDD.jsonl (회차 시작/종료/스킵/실패 기록, 보는 법: tail -f 해당 파일 또는 hl_ops_summary.json 집계)</span>';
- if(o&&o.shadows){const rows=Object.entries(o.shadows).map(([k,v])=>k+' 마지막 성공 '+(v.last_success_ago_min==null?'-':v.last_success_ago_min+'분 전')+' · 24h 추적성공 '+(v.ok_track_24h??v.ok_24h)+'/재선정성공 '+(v.ok_reselect_24h??0)+'/부분 '+v.partial_24h+'/실패 '+v.fail_24h+(v.timeout_death_24h?' (timeout 사망 '+v.timeout_death_24h+')':'')+'/스킵 '+v.skip_24h+'/멤버없음 '+(v.no_members_24h||0)+'/미룸 '+(v.deferred_24h||0)+' · p95 추적 '+(v.p95_track_ms==null?'-':Math.round(v.p95_track_ms/1000)+'초')+'/재선정 '+(v.p95_reselect_ms==null?'-':Math.round(v.p95_reselect_ms/1000)+'초')+(v.top_error?' · 최다 에러 '+v.top_error.kind+' '+v.top_error.count+'건':'')).join('<br>');
-  if(rows)h+='<br><b>운영 상태</b> ('+o.updated_at+' 집계)<br><span style="color:var(--mut)">'+rows+'</span>'}
- return h}
+ /* 2026-12-30 카리나: 운영 상태 표 — 줄글 9줄을 상태 점·열 구분 표로 교체 (사용자 지적).
+    데이터는 기존 ops 집계(hl_ops_summary) 그대로, 표시만 변경. */
+ if(!o||!o.shadows)return '<br><span style="color:var(--mut)">운영 상태 불러오는 중…</span>';
+ const LABEL={cand:'추적후보',passall:'통과전체',prop:'제안 공통',prop_weights:'제안·가중치',prop_win50:'제안·승률50',prop_top10n:'제안·TOP10 10명',prop_passn:'제안·통과한정 10명',top10:'TOP10',top10pass:'통과한정'};
+ const st=v=>{const ago=v.last_success_ago_min,fail=v.fail_24h||0,part=v.partial_24h||0,to=v.timeout_death_24h||0,err=v.top_error?v.top_error.count:0;
+  if(ago==null||ago>5||fail>=5)return['bad','위험'];
+  if(part>0||fail>0||to>0||err>=50)return['warn','주의'];
+  return['ok','정상']};
+ const entries=Object.entries(o.shadows);
+ const cnt={ok:0,warn:0,bad:0};let errTot=0;
+ entries.forEach(([k,v])=>{cnt[st(v)[0]]++;if(v.top_error&&v.top_error.kind==='rate_limit')errTot+=v.top_error.count});
+ const num=(n,cls)=>'<span class="'+(n?cls||'ops-num':'ops-zero')+'">'+fmtN(n||0)+'</span>';
+ const sec=ms=>ms==null?'<span class="ops-none">–</span>':fmtN(Math.round(ms/1000))+'초';
+ const rows=entries.map(([k,v])=>{const [sc,sl]=st(v);
+  const err=v.top_error?'<span class="ops-err'+(v.top_error.count>=50?' hot':'')+'">'+v.top_error.kind+' '+fmtN(v.top_error.count)+'건</span>':'<span class="ops-none">없음</span>';
+  return '<tr class="ops-row-'+sc+'"><td><span class="ops-chip ops-'+sc+'"><span class="ops-dot"></span>'+sl+'</span></td>'
+   +'<td><span class="ops-name">'+(LABEL[k]||k)+'</span><span class="ops-id">'+k+'</span></td>'
+   +'<td>'+(v.last_success_ago_min==null?'<span class="ops-fail">없음</span>':v.last_success_ago_min+'분 전')+'</td>'
+   +'<td>'+num(v.ok_track_24h??v.ok_24h)+'</td>'
+   +'<td class="ops-hide">'+num(v.ok_reselect_24h)+'</td>'
+   +'<td>'+num(v.partial_24h,'ops-part')+'</td>'
+   +'<td>'+num(v.fail_24h,'ops-fail')+(v.timeout_death_24h?'<div style="color:#D92D20;font-size:11px;font-weight:700">timeout 사망 '+v.timeout_death_24h+'</div>':'')+'</td>'
+   +'<td class="ops-hide">'+num(v.skip_24h)+'</td>'
+   +'<td>'+sec(v.p95_track_ms)+'<span class="ops-hide" style="color:var(--mut)"> / '+sec(v.p95_reselect_ms)+'</span></td>'
+   +'<td>'+err+'</td></tr>'}).join('');
+ return '<div class="ops-wrap"><div class="ops-head"><b>운영 상태</b><span class="when">'+o.updated_at+' 집계 · 최근 24시간</span>'
+  +'<span class="ops-chip ops-ok"><span class="ops-dot"></span>정상 '+cnt.ok+'</span>'
+  +'<span class="ops-chip ops-warn"><span class="ops-dot"></span>주의 '+cnt.warn+'</span>'
+  +'<span class="ops-chip ops-bad"><span class="ops-dot"></span>위험 '+cnt.bad+'</span>'
+  +(errTot?'<span class="ops-err'+(errTot>=100?' hot':'')+'">rate_limit 합계 '+fmtN(errTot)+'건</span>':'')
+  +'</div><div class="ops-scroll"><table class="ops-table"><thead><tr><th>상태</th><th>섀도우</th><th>마지막 성공</th><th>추적 성공</th><th class="ops-hide">재선정</th><th>부분</th><th>실패</th><th class="ops-hide">스킵</th><th>p95 추적<span class="ops-hide">/재선정</span></th><th>최다 에러</th></tr></thead><tbody>'
+  +rows+'</tbody></table></div>'
+  +'<div class="ops-foot">왜 보나: 섀도우 추적이 1분마다 도는지, 실패·부분이 쌓이는지 확인용입니다. 부분은 일부 지갑 조회 실패, 실패는 회차 자체 실패입니다. 에러 로그: PC hl-server/logs/ops-YYYYMMDD.jsonl</div></div>'}
 
 function renderProp(){const panel=document.getElementById('propPanel');if(!panel)return;
  if(PROP_SHADOWS===null)propShadowsLoad();
