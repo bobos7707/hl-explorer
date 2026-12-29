@@ -166,10 +166,10 @@ tr.total-row td,tr.exist-total td{background:color-mix(in srgb,var(--acc,#0052cc
 tr.total-row .sub,tr.exist-total .sub{display:block;color:var(--mut);font-size:11px;font-weight:600}
 </style></head><body><div class="topbar"><div class="topbar-in"><span class="bobos-logo"><span class="bobos-big"><span class="bobos-grad">BOBOS</span><span class="bobos-slash">/</span></span><span class="bobos-under"><span class="bobos-line"></span><span class="bobos-sys2">SYSTEMS</span></span></span><span class="sp"></span><a href="https://bobos7707.github.io/bobos-hub/">BOBOS Hub</a><span class="theme-seg" role="group" aria-label="화면 모드"><button type="button" data-theme-btn="light">라이트</button><button type="button" data-theme-btn="dark">다크</button><button type="button" data-theme-btn="system">시스템</button></span></div></div><div class="wrap">
 <section class="hero"><div class="eyebrow">HYPERLIQUID · WALLET EXPLORER</div><h1>하리 지갑 탐색기</h1>
-<div class="sub">하이퍼리퀴드 리더보드 스크리닝 후보를 우리 판정 기준(건당 수익률·앞/뒤 절반·보유시간·승률)으로 필터링 · 2026-12-22 스크리닝 · 과거 성적으로 고른 생존자 편향 있음, 전방 섀도우 검증 전 실매매 근거 아님 · 후보 데이터 최종 업데이트 2026-12-29 09:54 (4시간마다 자동 갱신) · 최근거래·승률 1/7/14/30일도 같은 회차 수집 기준 — 최근거래는 마지막 체결 시점과 최근 7일 체결 건수, 승률은 청산 체결 기준이고 괄호는 청산 건수, 총이익은 건당 $100 고정</div><div class="updated">최종 업데이트 <b>2026-12-29 09:54</b> · 장부 2026-12-29 10:06 · 공개 스냅샷 · 자동 갱신</div></section>
+<div class="sub">하이퍼리퀴드 리더보드 스크리닝 후보를 우리 판정 기준(건당 수익률·앞/뒤 절반·보유시간·승률)으로 필터링 · 2026-12-22 스크리닝 · 과거 성적으로 고른 생존자 편향 있음, 전방 섀도우 검증 전 실매매 근거 아님 · 후보 데이터 최종 업데이트 2026-12-29 09:54 (4시간마다 자동 갱신) · 최근거래·승률 1/7/14/30일도 같은 회차 수집 기준 — 최근거래는 마지막 체결 시점과 최근 7일 체결 건수, 승률은 청산 체결 기준이고 괄호는 청산 건수, 총이익은 건당 $100 고정</div><div class="updated">최종 업데이트 <b>2026-12-29 10:09</b> · 장부 2026-12-29 10:09 · 공개 스냅샷 · 자동 갱신</div></section>
 <div class="note"><b>2026-12-23 추가 조사</b><br>통과 29개를 모두 체결까지 확인했습니다. 추적 후보 12개, 보류 10개, 제외 의견 7개입니다. 추적 장부에는 그중 7개를 담았습니다. 표본 부족으로 미통과였던 스윙 지갑 13개도 체결로 다시 계산해 3개를 더 담았습니다(장부 총 10개). 의견은 통과 기준과 별개이고, 가상 추적을 해볼 만하다는 뜻이지 실매매 근거가 아닙니다.</div>
 <div class="kpis" id="kpis"></div>
-<div class="tabs"><button id="tabCand">스크리닝 후보</button><button id="tabExist">기존 18개</button><button id="tabLive">추적 장부</button><button id="tabTop10" class="on">🏆 TOP10 섀도우</button> <!-- 2026-12-28 카리나: 새로고침 기본 탭 TOP10 --><button id="tabPassAll">🟢 통과 전체 섀도우</button></div>
+<div class="tabs"><button id="tabCand">스크리닝 후보</button><button id="tabExist">기존 18개</button><button id="tabLive">추적 장부</button><button id="tabTop10" class="on">🏆 TOP10 섀도우</button> <!-- 2026-12-28 카리나: 새로고침 기본 탭 TOP10 --><button id="tabPassAll">🟢 통과 전체 섀도우</button><button id="tabProp">🧪 제안 필터</button></div>
 <div class="filters" id="filters">
 <label>티어 <select id="fTier"><option value="">전체</option><option value="swing">스윙</option><option value="scalper">스캘퍼</option></select></label>
 <label>의견 <select id="fOp"><option value="">전체</option><option value="track">추적 후보</option><option value="hold">보류</option><option value="drop">제외 의견</option><option value="top10">🏆 TOP10</option><option value="exist">🐋 기존 18개</option></select></label>
@@ -191,6 +191,7 @@ tr.total-row .sub,tr.exist-total .sub{display:block;color:var(--mut);font-size:1
 <label>스윙 건당 최소 %<input id="sSwingRet" type="number" step="0.1"></label>
 <label>스캘퍼 건당 최소 %<input id="sScalperRet" type="number" step="0.1"></label>
 <label><input type="checkbox" id="sHalves"> 앞/뒤 절반 둘 다 플러스 요구</label>
+<label>승률 하한 %<input id="sWinMin" type="number" min="0" max="100" step="5" title="2026-12-29 카리나 제안 필터 1번: 화면 통과 판정 전용, 0이면 하한 없음"></label>
 <button id="btnSettingsReset" type="button">기본값으로</button>
 <span id="settingsCnt" style="color:var(--mut);font-size:12px"></span>
 </div></div>
@@ -215,6 +216,32 @@ tr.total-row .sub,tr.exist-total .sub{display:block;color:var(--mut);font-size:1
 <div id="tStatus" style="margin-top:8px;font-size:12.5px"></div>
 <div id="tPreview" style="display:none;margin-top:10px;font-size:12.5px"></div>
 </div>
+
+<!-- 2026-12-29 카리나: 제안 필터 탭 — 백테스트 제안 카드 (미리보기→적용→원복→저장) -->
+<style>
+.prop-banner{background:#FFF3CD;color:#664D03;border:1px solid #FFECB5;border-radius:12px;padding:12px 16px;margin:0 0 16px;font-size:14px;line-height:1.6}
+.prop-banner b{font-size:16px}
+.prop-status{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:12px 16px;margin:0 0 16px;font-size:14px;line-height:1.7}
+.prop-status .sub{color:var(--mut);font-size:12px}
+.prop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;margin:0 0 16px}
+.prop-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.prop-card.sel{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
+.prop-card h3{margin:0;font-size:16px;line-height:1.4}
+.prop-badge{display:inline-block;padding:0 8px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid var(--acc);color:var(--acc);vertical-align:2px;margin-left:8px}
+.prop-badge.warn{border-color:var(--red);color:var(--red)}
+.prop-badge.ok{border-color:var(--grn);color:var(--grn)}
+.prop-card p{margin:0;font-size:14px;line-height:1.6}
+.prop-card .evid{color:var(--mut);font-size:12px;line-height:1.6}
+.prop-card .why{color:var(--mut);font-size:12px;line-height:1.6;border-top:1px solid var(--line);padding-top:8px}
+.prop-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.prop-btns button{border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:12px;padding:8px 16px;font-size:14px;cursor:pointer}
+.prop-btns button:hover{border-color:var(--acc)}
+.prop-btns button.primary{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.prop-btns button:disabled{opacity:.45;cursor:not-allowed}
+.prop-prev{display:none;font-size:12px;line-height:1.7;border-top:1px solid var(--line);padding-top:8px;word-break:break-all}
+.prop-msg{font-size:14px;margin:0 0 16px;min-height:20px}
+</style>
+<div id="propPanel" style="display:none"></div>
 <div id="live" class="note" style="display:none"></div>
 <div id="detailHome"><div id="detail"></div></div>
 <div style="overflow-x:auto"><table id="tbl"></table></div>
@@ -301,7 +328,7 @@ const fmtAct=x=>!x.act?'<span class="actcell">–</span>':!x.act.last?'<span cla
 const fmtWinD=(x,d)=>{if(!x.act)return '<span style="color:var(--mut)">–</span>';const w=x.act["w"+d]||[0,0];if(!w[1])return '<span style="color:var(--mut)" title="'+d+'일 청산 없음">–</span>';const r=Math.round(w[0]/w[1]*100);return '<span title="'+d+'일 청산 '+w[1]+'건 중 '+w[0]+'건 이익"><b class="'+(r>=70?'pos':r<50?'neg':'')+'">'+r+'%</b> <small style="color:var(--mut);font-size:10px">'+fmtN(w[1])+'건</small></span>'};
 
 /* 2026-12-26 카리나: 스크리닝 세팅창 — 통과 기준 조절 시 판정·탈락 사유 클라이언트 재계산, localStorage 저장 */
-const SCREEN_DEFAULTS={swingN:50,scalperN:100,swingRet:3,scalperRet:0.5,halves:true};
+const SCREEN_DEFAULTS={swingN:50,scalperN:100,swingRet:3,scalperRet:0.5,halves:true,winMin:0}; /* 2026-12-29 카리나: 제안 1번 승률 하한(화면 판정 전용) */
 let SCREEN={...SCREEN_DEFAULTS};
 try{const saved=JSON.parse(localStorage.getItem('hl-explorer-screen-settings')||'null');if(saved)SCREEN={...SCREEN_DEFAULTS,...saved}}catch(e){}
 function applyScreen(){
@@ -313,6 +340,7 @@ function applyScreen(){
   if((x.n||0)<nMin)reasons.push(`청산 ${x.n}건<${nMin}`);
   if((x.ret_per??-1e9)<rMin)reasons.push(`건당 ${(x.ret_per??0).toFixed(1).replace(/\.0$/,'')}%<${rMin}%`);
   if(SCREEN.halves&&!((x.ret_first??0)>0&&(x.ret_second??0)>0))reasons.push('앞/뒤 절반 마이너스');
+  if(SCREEN.winMin&&(x.win_rate??0)<SCREEN.winMin)reasons.push(`승률 ${(x.win_rate??0).toFixed(0)}%<${SCREEN.winMin}%`); /* 2026-12-29 카리나 제안 1번 */
   /* 2026-12-27 카리나: 미실현 -20% 아래+30일 승률 70%+ 승률조작 제외 (조회 실패=비율 없음이면 제외 안 함, fail-open).
      내장 pass 원본은 섀도우 선정이 읽으므로 바꾸지 않고 화면 판정(x.pass)만 제외로 돌린다 */
   x.manip_excluded=reasons.length===0&&x.wallet_upnl_ratio!=null&&x.wallet_upnl_ratio<-20&&(x.w30rate??0)>=70;
@@ -324,10 +352,10 @@ function applyScreen(){
 function syncSettingsInputs(){
  $('sSwingN').value=SCREEN.swingN;$('sScalperN').value=SCREEN.scalperN;
  $('sSwingRet').value=SCREEN.swingRet;$('sScalperRet').value=SCREEN.scalperRet;
- $('sHalves').checked=!!SCREEN.halves;
+ $('sHalves').checked=!!SCREEN.halves;$('sWinMin').value=SCREEN.winMin||0;
 }
 function onSettingsChange(){
- SCREEN={swingN:+$('sSwingN').value||0,scalperN:+$('sScalperN').value||0,swingRet:+$('sSwingRet').value||0,scalperRet:+$('sScalperRet').value||0,halves:$('sHalves').checked};
+ SCREEN={swingN:+$('sSwingN').value||0,scalperN:+$('sScalperN').value||0,swingRet:+$('sSwingRet').value||0,scalperRet:+$('sScalperRet').value||0,halves:$('sHalves').checked,winMin:+$('sWinMin').value||0};
  try{localStorage.setItem('hl-explorer-screen-settings',JSON.stringify(SCREEN))}catch(e){}
  applyScreen();render();
 }
@@ -353,7 +381,7 @@ function applyKpiFilter(key){
  if(key==='scalper')$('fTier').value='scalper';
  if(key==='track')$('fOp').value='track';
  if(key==='star')$('fStar').checked=true;
- if(tab!=='cand'){tab='cand';closeDetail();const pd=document.getElementById('top10pass');if(pd)pd.style.display='none';['tabCand','tabExist','tabLive','tabTop10','tabPassAll'].forEach(id=>$(id).classList.toggle('on',id==='tabCand'));}
+ if(tab!=='cand'){tab='cand';closeDetail();const pd=document.getElementById('top10pass');if(pd)pd.style.display='none';['tabCand','tabExist','tabLive','tabTop10','tabPassAll','tabProp'].forEach(id=>$(id).classList.toggle('on',id==='tabCand'));}
  render();
  /* 2026-12-26 카리나: KPI 클릭 결과가 화면 밖이면 안 되는 것처럼 보여 필터 줄로 스크롤 */
  try{$('filters').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}
@@ -385,11 +413,14 @@ function rows(){
 function render(){
  kpis();
  if(tab!=='cand')$('settings').style.display='none';
+ const pp=document.getElementById('propPanel');if(pp)pp.style.display=tab==='prop'?'block':'none'; /* 2026-12-29 카리나 제안 필터 */
+ $('tbl').style.display=tab==='prop'?'none':'';
  $('live').style.display=(tab==='live'||tab==='top10'||tab==='passall')?'block':'none';
  if(tab==='live'){renderLive();return}
  const t10s=document.getElementById('top10settings');if(t10s)t10s.style.display=tab==='top10'?'block':'none';
  if(tab==='top10'){renderTop10();return}
- if(tab==='passall'){renderPassAll();return}  /* 2026-12-27 카리나: 통과 전체 섀도우 탭 */
+ if(tab==='passall'){renderPassAll();return}
+ if(tab==='prop'){renderProp();return} /* 2026-12-29 카리나 제안 필터 */  /* 2026-12-27 카리나: 통과 전체 섀도우 탭 */
  if(tab==='exist'){renderExist();return}
  $('filters').style.display='flex';
  const r=rows(); $('cnt').textContent=r.length+'개';
@@ -625,7 +656,7 @@ function t10Preview(){
  $('tPreview').innerHTML='<b>미리보기 재선정</b> <span style="color:var(--mut)">(화면 데이터 기준 · 승률조작 제외는 최근 재선정 때 조회한 미실현 비율로 반영, 미실현 가중치는 실제 재선정 때 새로 조회)</span>'+line('🏆 TOP10',a)+line('✅ 통과한정',b);
 }
 async function t10Load(){try{const r=await fetch(T10_API+'/api/top10-config');const d=await r.json();T10_CFG={...T10_DEFAULTS,...d.cfg};
- if(d.apply&&d.apply.msg)$('tApplyMsg').textContent=d.apply.msg;}catch(e){}$('tMinN')&&(t10Fill(T10_CFG),t10Preview())}
+ if(d.apply&&d.apply.msg)$('tApplyMsg').textContent=d.apply.msg;}catch(e){}$('tMinN')&&(t10Fill(T10_CFG),t10Preview());if(tab==='prop'&&typeof renderProp==='function')renderProp() /* 2026-12-29 카리나: 제안 탭 현재 적용값 갱신 */}
 Object.keys(T10_FIELDS).forEach(id=>{const el=$(id);if(el)el.addEventListener('input',t10Preview)});
 /* 2026-12-26 카리나: 세팅 패널 접기/펴기 — 디폴트 접힘(사용자 지시), 현재 적용값(tStatus)은 접힌 상태에서도 표시 */
 $('tToggle').onclick=()=>{const open=$('tBody').style.display==='none';$('tBody').style.display=open?'flex':'none';$('tPreview').style.display=open?'':'none';$('tDesc').style.display=open?'':'none';$('tArrow').textContent=open?'▼':'▶';if(open)t10Preview()};
@@ -633,6 +664,177 @@ $('tReset').onclick=()=>{t10Fill(T10_DEFAULTS);t10Preview()};
 $('tApply').onclick=()=>{}; /* 공개본 읽기 전용 */t10Load();
 setInterval(async()=>{try{const d=await(await fetch(T10_API+'/api/top10-config')).json();T10_CFG={...T10_DEFAULTS,...d.cfg};T10_APPLY=d.apply||T10_APPLY;
  if(d.apply&&d.apply.msg)$('tApplyMsg').textContent=d.apply.msg;t10Status()}catch(e){}},15000);
+
+
+/* 2026-12-29 카리나: 제안 필터 탭 — 백테스트(12-29 보고서 02·03·04) 제안을 카드로 나열.
+   흐름: 미리보기(장부 미반영) → 적용(동결 경고 확인 후에만) → 원복(직전 설정 복원) → 저장(localStorage, 새로고침 유지).
+   적용 범위 3종: server=설정 파일 변경+즉시 재선정(TOP10·통과한정·통과 전체 공유),
+   screen=이 브라우저 화면 통과 판정만, record=선택 기록만(설정·장부 무변경).
+   공개본(정적 스냅샷)에서는 server 적용 비활성화. 탭을 여는 것만으로는 아무것도 바뀌지 않는다. */
+const PROP_FREEZE='2027-01-24';
+const PROP_READONLY=(typeof T10_API!=='undefined'&&T10_API==='.')||/(^|\.)github\.io$/.test(location.hostname);
+const PROP=[
+ {id:'base',no:'0',kind:'record',badge:'비교 기준',title:'현행 기준 (비교용)',
+  desc:'통과: 스윙 청산 50건·건당 +3% / 스캘퍼 100건·+0.5%, 앞/뒤 절반 둘 다 플러스. TOP10 가중치 건당 1.5·승률 1·활성도 0.5·미실현 1, 인원 15명, 마지막 거래 3일 이내.',
+  evid:'전방 건당 학습 +0.62% · 홀드아웃 +1.22%(통과), TOP10 현재 15명 +1.92%',
+  why:'다른 제안을 볼 때의 기준선입니다. 적용해도 설정은 바뀌지 않고 선택만 기록됩니다.'},
+ {id:'win50',no:'1',kind:'screen',badge:'섀도우 후보 권고',badgeCls:'ok',title:'승률 50% 하한 추가 (통과 필터)',
+  desc:'통과 기준에 전체 승률 50% 이상을 추가합니다.',
+  evid:'학습 +0.98% · 홀드아웃 +1.27%, 부트스트랩 차이 +0.20%p, 90% 구간 [+0.03, +0.40]',
+  why:'적용 범위는 이 브라우저의 화면 통과 판정만입니다. 서버 섀도우 선정의 통과 기준은 동결 중이라 바뀌지 않습니다. 섀도우로 따로 쌓아 검증하라는 권고입니다.',
+  screen:{winMin:50}},
+ {id:'top10n',no:'2',kind:'server',badge:'후보',title:'TOP10 인원 15명 → 10명',
+  desc:'선정 인원(top_n)을 15명에서 10명으로 줄입니다.',
+  evid:'10명 +2.147% vs 15명 +1.921%, 홀드아웃도 같은 순서. 5명 +2.631%는 상위 3명 비중 92% 과집중이라 제외',
+  why:'인원이 줄면 상위 지갑 비중이 커집니다. 적용하면 통과한정 인원도 같이 10명이 됩니다(인원 설정 공유). 통과 전체는 인원 상한이 없어 영향이 없습니다.',
+  cfg:{top_n:10}},
+ {id:'weights',no:'3',kind:'server',badge:'후보',title:'가중치: 건당 비중 ↑ · 승률 제거',
+  desc:'가중치를 건당 1.5→2.5, 승률 1→0으로 바꿉니다(활성도 0.5·미실현 1 유지). 구체 수치는 제안 해석입니다.',
+  evid:'건당 축만 예측력 있음(순위상관 +0.295, 승률 +0.04). 균등 가중·승률만은 유의하게 열위',
+  why:'예측력이 없는 승률 축이 순위를 흔드는 것을 막는 제안입니다. 적용하면 TOP10·통과한정·통과 전체 순위가 함께 바뀝니다.',
+  cfg:{w_ret:2.5,w_win:0}},
+ {id:'passn',no:'4',kind:'record',badge:'기록 전용',title:'통과한정 인원 10명 이하',
+  desc:'통과한정만 10명 이하로 줄이는 제안입니다.',
+  evid:'같은 인원이면 전체 풀보다 열위. PIT 자격 평균 9.9개라 15명은 사실상 전원 선정',
+  why:'지금 구조는 TOP10과 통과한정이 인원 설정을 공유해 통과한정만 따로 줄일 수 없습니다. 둘 다 10명으로 줄이려면 2번 카드를 쓰세요. 이 카드는 미리보기와 선택 기록만 됩니다.',
+  previewCfg:{top_n:10},previewPassOnly:true},
+ {id:'inflow',no:'5',kind:'record',badge:'기록 전용',title:'신규 유입 30 → 10 · 풀 축소',
+  desc:'회차당 신규 후보 유입 상한을 30개에서 10개로 줄여 후보 풀을 축소합니다.',
+  evid:'풀 650개 과다, 품질 정점은 상위 45~100개, 회차당 통과 수확 중앙값 1개',
+  why:'유입 상한은 수집 코드 상수라 화면에서 바꿀 수 없고 동결 대상입니다. 선택 기록만 저장합니다.'},
+ {id:'swing',no:'6',kind:'record',badge:'판정 보류',badgeCls:'warn',title:'스윙 티어 재검토',
+  desc:'스윙 티어 기준을 다시 보는 제안입니다.',
+  evid:'보고서 간 상충: 전방 -1.28% vs 뒷절반 +0.91%',
+  why:'근거가 서로 어긋나 판정을 보류합니다. 적용해도 기록만 남고 설정은 바뀌지 않습니다.'}
+];
+let PROP_STATE={selected:null,applied:null,appliedAt:null,prevCfg:null,prevScreen:null,savedAt:null};
+try{const _ps=JSON.parse(localStorage.getItem('hl-explorer-proposal')||'null');if(_ps)PROP_STATE={...PROP_STATE,..._ps}}catch(e){}
+let PROP_MSG='';
+function propTime(iso){if(!iso)return '';const d=new Date(iso);return (d.getMonth()+1)+'-'+String(d.getDate()).padStart(2,'0')+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+function propMsg(m){PROP_MSG=m;const el=document.getElementById('propMsg');if(el)el.textContent=m}
+function propSave(silent){PROP_STATE.savedAt=new Date().toISOString();try{localStorage.setItem('hl-explorer-proposal',JSON.stringify(PROP_STATE))}catch(e){}if(!silent)propMsg('저장했습니다. 새로고침해도 유지됩니다. ('+propTime(PROP_STATE.savedAt)+')');const el=document.getElementById('propSavedAt');if(el)el.textContent=propTime(PROP_STATE.savedAt)}
+function propCfgDiff(cfg){const names={min_n:'청산 최소 건',last_days:'마지막 거래 이내 일',min_w30:'30일 청산 최소 건',refresh_n:'예비 조회 개수',top_n:'선정 인원',w_ret:'가중치 건당',w_win:'가중치 승률',w_act:'가중치 활성도',w_upnl:'가중치 미실현',min_upnl_ratio:'미실현 하한 %',manip_win_min:'조작 승률 기준 %'};
+ const d=Object.keys(names).filter(k=>Number(cfg[k])!==Number(T10_CFG[k])).map(k=>names[k]+' '+T10_CFG[k]+' → '+cfg[k]);
+ return d.length?d.join(', '):'현재 적용값과 같음'}
+function propPass(c,winMin){if(c.tier==='mm')return false;
+ const nMin=c.tier==='swing'?SCREEN.swingN:SCREEN.scalperN;
+ const rMin=c.tier==='swing'?SCREEN.swingRet:SCREEN.scalperRet;
+ if((c.n||0)<nMin)return false;
+ if((c.ret_per??-1e9)<rMin)return false;
+ if(SCREEN.halves&&!((c.ret_first??0)>0&&(c.ret_second??0)>0))return false;
+ if(winMin&&(c.win_rate??0)<winMin)return false;
+ if(c.wallet_upnl_ratio!=null&&c.wallet_upnl_ratio<-20&&(c.w30rate??0)>=70)return false;
+ return true}
+/* 미리보기 재선정 — 기존 TOP10 세팅 미리보기와 같은 계산(화면 데이터 기준, 미실현 가중치는 실제 재선정 때 새로 조회라 제외) */
+function propPool(cfg,passOnly,winMin){const now=Date.now();let manipN=0;
+ let pool=DATA.cand.filter(c=>{const a=ACTIVITY[c.addr]||{};const w30=a.w30||[0,0];
+  const passOk=winMin!=null?propPass(c,winMin):c.pass;
+  if(!((!passOnly||passOk)&&(c.n||0)>=cfg.min_n&&a.last&&now-a.last<=cfg.last_days*86400e3&&w30[1]>=cfg.min_w30))return false;
+  const m=T10_MANIP.get(c.addr.toLowerCase());
+  if(m&&m.wallet_upnl_ratio<cfg.min_upnl_ratio&&w30[1]>0&&w30[0]/w30[1]*100>=cfg.manip_win_min){manipN++;return false}
+  return true}).map(c=>{const a=ACTIVITY[c.addr];return{...c,last:a.last,d7:a.d7||0,w30rate:a.w30[0]/a.w30[1]*100}});
+ const rank=key=>{const o=[...pool].sort((x,y)=>key(y)-key(x));return new Map(o.map((x,i)=>[x.addr,i+1]))};
+ const rRet=rank(x=>x.ret_per??-1e9),rWin=rank(x=>x.w30rate),rLast=rank(x=>x.last),rD7=rank(x=>x.d7);
+ pool.forEach(x=>x._score=cfg.w_ret*rRet.get(x.addr)+cfg.w_win*rWin.get(x.addr)+cfg.w_act*(rLast.get(x.addr)+rD7.get(x.addr))/2);
+ pool.sort((a,b)=>a._score-b._score);
+ return{poolN:pool.length,manipN,top:pool.slice(0,cfg.top_n)}}
+function propTopLine(label,r){const cur=[...TOP10_RANK.keys()];
+ const addrs=r.top.map(x=>x.addr.toLowerCase());
+ const entered=cur.length?addrs.filter(x=>!cur.includes(x)).length:null;
+ return '<b>'+label+'</b> 자격 '+fmtN(r.poolN)+'개'+(r.manipN?' · 승률조작 제외 '+fmtN(r.manipN)+'개':'')+(entered!=null?' · 현재 TOP10 멤버와 교체 '+entered+'개':'')+'<br>'
+  +r.top.map((x,i)=>(i+1)+'. <span class="mono">'+short(x.addr)+'</span> 건당 '+fmtP(x.ret_per)+' · 30일승률 '+x.w30rate.toFixed(0)+'%').join(' &nbsp; ')}
+function propPreview(id){const p=PROP.find(x=>x.id===id);if(!p)return;
+ PROP_STATE.selected=id;propSave(true);
+ document.querySelectorAll('.prop-card').forEach(el=>el.classList.toggle('sel',el.dataset.id===id));
+ const box=document.getElementById('propPrev-'+id);if(!box)return;
+ const caveat='<br><span style="color:var(--mut)">화면 데이터 기준 미리보기입니다. 장부는 바뀌지 않습니다. 미실현 가중치는 실제 재선정 때 새로 조회하므로 미리보기 순위에는 빠져 있습니다.</span>';
+ let h='';
+ if(id==='base'){h=propTopLine('🏆 TOP10 현행',propPool(T10_CFG,false,null))+'<br>'+propTopLine('✅ 통과한정 현행',propPool(T10_CFG,true,null))}
+ else if(id==='win50'){const before=DATA.cand.filter(c=>propPass(c,0)).length,after=DATA.cand.filter(c=>propPass(c,50)).length;
+  h='<b>화면 통과 수</b> 승률 하한 없음 '+fmtN(before)+'개 → 50% 하한 '+fmtN(after)+'개<br>'+propTopLine('✅ 통과한정 (승률 50% 하한)',propPool(T10_CFG,true,50))}
+ else if(p.kind==='server'){const cfg={...T10_CFG,...p.cfg};
+  h='<b>변경</b> '+propCfgDiff(cfg)+'<br>'+propTopLine('🏆 TOP10 미리보기',propPool(cfg,false,null))+'<br>'+propTopLine('✅ 통과한정 미리보기',propPool(cfg,true,null))}
+ else if(id==='passn'){const cfg={...T10_CFG,...p.previewCfg};
+  h=propTopLine('✅ 통과한정 10명 미리보기',propPool(cfg,true,null))+'<br><span style="color:var(--mut)">통과한정만 줄이는 적용은 지금 구조로 불가능합니다(인원 설정 공유). 둘 다 줄이려면 2번 카드를 적용하세요.</span>'}
+ else if(id==='inflow'){h='<b>현재 풀</b> 후보 '+fmtN(DATA.cand.length)+'개 · 화면 통과 '+fmtN(DATA.cand.filter(x=>x.pass).length)+'개<br><span style="color:var(--mut)">유입 상한은 수집 코드 상수라 미리보기 재선정 대상이 아닙니다. 풀을 줄이면 품질 정점(상위 45~100개)에 가까워진다는 제안입니다.</span>'}
+ else if(id==='swing'){const sw=DATA.cand.filter(x=>x.tier==='swing');
+  h='<b>스윙 티어</b> 후보 '+fmtN(sw.length)+'개 · 화면 통과 '+fmtN(sw.filter(x=>x.pass).length)+'개<br><span style="color:var(--mut)">전방 -1.28%와 뒷절반 +0.91%가 상충해 판정 보류입니다. 미리보기로 결론을 내지 마세요.</span>'}
+ box.innerHTML=h+caveat;box.style.display='block';
+ propMsg('미리보기: '+p.no+'번 '+p.title+' (장부 미반영)')}
+async function propApply(id){const p=PROP.find(x=>x.id===id);if(!p)return;
+ PROP_STATE.selected=id;
+ if(p.kind==='server'){
+  if(PROP_READONLY){propMsg('공개본은 읽기 전용이라 서버 설정을 바꿀 수 없습니다. 미리보기만 됩니다.');propSave(true);return}
+  const cfg={...T10_CFG,...p.cfg};
+  if(propCfgDiff(cfg)==='현재 적용값과 같음'){propMsg('이미 같은 설정이 적용돼 있습니다. 바뀐 것은 없습니다.');propSave(true);return}
+  if(!confirm('⚠️ 동결 경고\n설정·선정 함수는 '+PROP_FREEZE+'까지 동결(무작위 대조 시험 중)입니다.\n적용하면 시험 조건이 깨지고 TOP10·통과한정·통과 전체가 즉시 재선정됩니다.\n\n변경: '+propCfgDiff(cfg)+'\n\n그래도 적용할까요?')){propMsg('적용을 취소했습니다. 설정은 바뀌지 않았습니다.');return}
+  if(!confirm('정말 적용할까요?\n직전 설정은 원복용으로 이 브라우저에 저장되고, 서버에도 백업 파일이 남습니다.'))return;
+  propMsg('적용 요청 중…');
+  try{const r=await fetch(T10_API+'/api/top10-apply',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(cfg)});
+   const d=await r.json();if(!d.ok)throw new Error(d.msg||('HTTP '+r.status));
+   if(!PROP_STATE.prevCfg)PROP_STATE.prevCfg={...T10_CFG};
+   PROP_STATE.applied=id;PROP_STATE.appliedAt=new Date().toISOString();
+   T10_CFG=cfg;t10Fill(cfg);t10Preview();propSave(true);renderProp();
+   propMsg('적용했습니다. '+(d.msg||'')+(d.backup?' · 서버 백업 파일 '+d.backup:'')+' · 원복 버튼으로 직전 설정으로 돌아갈 수 있습니다.');
+  }catch(e){propMsg('적용 실패: '+e.message+' — 현재 적용값이 바뀌었는지 TOP10 탭 세팅에서 확인하세요.')}
+  return}
+ if(p.kind==='screen'){
+  if(SCREEN.winMin===50){propMsg('이미 화면 통과 판정에 승률 50% 하한이 적용돼 있습니다.');propSave(true);return}
+  if(!confirm('⚠️ 동결 안내\n서버 선정 기준은 '+PROP_FREEZE+'까지 동결이라 바뀌지 않습니다.\n이 적용은 이 브라우저 화면의 통과 판정에만 승률 50% 하한을 추가합니다.\n\n적용할까요?')){propMsg('적용을 취소했습니다.');return}
+  if(!PROP_STATE.prevScreen)PROP_STATE.prevScreen={...SCREEN};
+  SCREEN={...SCREEN,...p.screen};
+  try{localStorage.setItem('hl-explorer-screen-settings',JSON.stringify(SCREEN))}catch(e){}
+  syncSettingsInputs();applyScreen();
+  PROP_STATE.applied=id;PROP_STATE.appliedAt=new Date().toISOString();propSave(true);renderProp();
+  propMsg('화면 통과 판정에 적용했습니다. 화면 통과 '+fmtN(DATA.cand.filter(x=>x.pass).length)+'개. 서버 섀도우 선정은 그대로입니다.');
+  return}
+ PROP_STATE.applied=id;PROP_STATE.appliedAt=new Date().toISOString();propSave(true);renderProp();
+ propMsg('선택을 기록했습니다. 설정·장부는 바뀌지 않았습니다.')}
+async function propRevert(){const pc=PROP_STATE.prevCfg,ps=PROP_STATE.prevScreen;
+ if(!pc&&!ps){propMsg('원복할 직전 설정이 없습니다. 먼저 제안을 적용하세요.');return}
+ if(pc&&PROP_READONLY){propMsg('공개본은 읽기 전용이라 서버 설정을 원복할 수 없습니다.');return}
+ if(!confirm('직전 설정으로 원복할까요?'+(pc?'\n서버 설정: '+propCfgDiff(pc)+' (원복도 즉시 재선정됩니다)':'')+(ps?'\n화면 판정: 승률 하한 '+(ps.winMin||0)+'%로 복귀':'')))return;
+ if(ps){SCREEN={...ps};try{localStorage.setItem('hl-explorer-screen-settings',JSON.stringify(SCREEN))}catch(e){}
+  syncSettingsInputs();applyScreen();PROP_STATE.prevScreen=null}
+ if(pc){propMsg('원복 요청 중…');
+  try{const r=await fetch(T10_API+'/api/top10-apply',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(pc)});
+   const d=await r.json();if(!d.ok)throw new Error(d.msg||('HTTP '+r.status));
+   T10_CFG={...pc};t10Fill(T10_CFG);t10Preview();PROP_STATE.prevCfg=null;
+  }catch(e){propMsg('서버 원복 실패: '+e.message+' — 직전 설정 기록은 지우지 않았습니다.');propSave(true);renderProp();return}}
+ PROP_STATE.applied=null;PROP_STATE.appliedAt=null;propSave(true);renderProp();
+ propMsg('직전 설정으로 원복했습니다.')}
+function propKindLabel(p){return p.kind==='server'?'적용하면 서버 설정 변경 + 즉시 재선정':p.kind==='screen'?'적용하면 이 브라우저 화면 판정만 변경':'적용하면 선택 기록만 저장 (설정 무변경)'}
+function renderProp(){const panel=document.getElementById('propPanel');if(!panel)return;
+ $('filters').style.display='none';
+ const applied=PROP.find(x=>x.id===PROP_STATE.applied);
+ const canRevert=!!(PROP_STATE.prevCfg||PROP_STATE.prevScreen);
+ let h='<div class="prop-banner"><b>⚠️ 동결 중 — '+PROP_FREEZE+'까지 설정·선정 함수 동결 (무작위 대조 시험)</b><br>'
+  +'미리보기는 안전합니다(장부 미반영). <b>적용 버튼을 누르면 시험 조건이 깨집니다.</b> 적용할 때는 동결 경고 확인 단계를 거치고, 직전 설정은 원복용으로 저장됩니다. 이 탭을 여는 것만으로는 아무것도 바뀌지 않습니다.</div>';
+ h+='<div class="prop-status"><b>🧪 제안 필터</b> <span class="sub">2026-12-29 백테스트 제안 7건(현행 기준 포함). 카드를 골라 미리보기 → 적용 → 원복 → 저장 순서로 씁니다. 저장은 이 브라우저에 남아 새로고침해도 유지됩니다.</span><br>'
+  +'현재 서버 적용값: 인원 '+T10_CFG.top_n+'명 · 가중치 건당 '+T10_CFG.w_ret+'·승률 '+T10_CFG.w_win+'·활성도 '+T10_CFG.w_act+'·미실현 '+T10_CFG.w_upnl+' · 마지막 거래 '+T10_CFG.last_days+'일 이내'
+  +(SCREEN.winMin?' · 화면 승률 하한 '+SCREEN.winMin+'%':'')
+  +'<br>선택 기록: '+(applied?applied.no+'번 '+applied.title+' ('+propTime(PROP_STATE.appliedAt)+' 적용/기록)':'없음')
+  +' · 저장 <span id="propSavedAt">'+propTime(PROP_STATE.savedAt)+'</span>'
+  +(PROP_READONLY?'<br><b>공개본은 읽기 전용입니다.</b> 서버 설정 적용·원복 버튼은 비활성화되고 미리보기만 됩니다.':'')
+  +'<div class="prop-btns"><button type="button" data-act="revert" '+(canRevert&&!PROP_READONLY?'':'disabled')+'>↩ 원복 (직전 설정 복원)</button>'
+  +'<button type="button" data-act="save">💾 저장</button></div></div>';
+ h+='<div class="prop-msg" id="propMsg">'+PROP_MSG+'</div>';
+ h+='<div class="prop-grid">'+PROP.map(p=>{
+  const isApplied=PROP_STATE.applied===p.id;
+  const applyDisabled=p.kind==='server'&&PROP_READONLY;
+  return '<div class="prop-card'+(PROP_STATE.selected===p.id?' sel':'')+'" data-id="'+p.id+'">'
+   +'<h3>'+p.no+'. '+p.title+'<span class="prop-badge '+(p.badgeCls||'')+'">'+p.badge+'</span>'+(isApplied?'<span class="prop-badge ok">적용/기록됨</span>':'')+'</h3>'
+   +'<p>'+p.desc+'</p><p class="evid">근거: '+p.evid+'</p>'
+   +'<p class="why">왜·무슨 의미: '+p.why+'<br><b>'+propKindLabel(p)+'</b></p>'
+   +'<div class="prop-btns"><button type="button" data-act="preview" data-id="'+p.id+'">미리보기</button>'
+   +'<button type="button" class="primary" data-act="apply" data-id="'+p.id+'" '+(applyDisabled?'disabled title="공개본은 읽기 전용입니다"':'')+'>적용</button>'
+   +'<button type="button" data-act="revert" '+(canRevert&&!PROP_READONLY?'':'disabled')+'>원복</button></div>'
+   +'<div class="prop-prev" id="propPrev-'+p.id+'"></div></div>'}).join('')+'</div>';
+ panel.innerHTML=h}
+document.getElementById('propPanel').addEventListener('click',e=>{const b=e.target.closest('button[data-act]');if(!b||b.disabled)return;
+ const act=b.dataset.act,id=b.dataset.id;
+ if(act==='preview')propPreview(id);else if(act==='apply')propApply(id);
+ else if(act==='revert')propRevert();else if(act==='save')propSave(false)});
 
 /* 2026-12-26 카리나: 장부 로드 재시도. 예전엔 일시 실패 한 번에 표를 지우고 통과한정까지 옛 데이터로 멈췄다(사용자 스크린샷 14:51) */
 async function fetchJsonRetry(url){let e;for(let i=0;i<3;i++){try{const r=await fetch(url+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json()}catch(err){e=err;await new Promise(s=>setTimeout(s,800*(i+1)))}}throw e}
@@ -774,12 +976,14 @@ function renderExist(){
  $('tbl').innerHTML=h;
  document.querySelectorAll('tr.row').forEach(tr=>tr.onclick=()=>{if(!tr.dataset.addr)return;detail(tr.dataset.addr,r.find(x=>x.name===tr.dataset.name),{row:tr});});loadExistOpen();renderExistShadow();  /* 2026-12-27 카리나: 기존 18개 섀도우 현황 */
 }
-const TABS={cand:'tabCand',exist:'tabExist',live:'tabLive',top10:'tabTop10',passall:'tabPassAll'};  /* 2026-12-27 카리나 */
+const TABS={cand:'tabCand',exist:'tabExist',live:'tabLive',top10:'tabTop10',passall:'tabPassAll',prop:'tabProp'};  /* 2026-12-27 카리나 */
 Object.entries(TABS).forEach(([k,id])=>$(id).onclick=()=>{tab=k;closeDetail();const pd=document.getElementById('top10pass');if(pd&&k!=='top10')pd.style.display='none';const ed=document.getElementById('existshadow');if(ed&&k!=='exist')ed.style.display='none';  /* 2026-12-27 카리나 */Object.values(TABS).forEach(t=>$(t).classList.toggle('on',t===id));render()});
 ['fTier','fOp','fPass','fStar','fAcct','fHold','fWr','fRet','fN','fQ'].forEach(id=>$(id).addEventListener('input',render));
 $('btnSettings').onclick=()=>{const el=$('settings');el.style.display=el.style.display==='block'?'none':'block'};
-['sSwingN','sScalperN','sSwingRet','sScalperRet','sHalves'].forEach(id=>$(id).addEventListener('input',onSettingsChange));
+['sSwingN','sScalperN','sSwingRet','sScalperRet','sHalves','sWinMin'].forEach(id=>$(id).addEventListener('input',onSettingsChange));
 $('btnSettingsReset').onclick=()=>{SCREEN={...SCREEN_DEFAULTS};try{localStorage.removeItem('hl-explorer-screen-settings')}catch(e){}syncSettingsInputs();applyScreen();render()};
 syncSettingsInputs();applyScreen();
 render();loadTop10();
+/* 2026-12-29 카리나: #prop 해시로 제안 필터 탭 바로 열기 */
+if(location.hash==='#prop')$('tabProp').click();
 </script><script>(function(){function cur(){return document.documentElement.getAttribute('data-theme')||'system'}function paint(){document.querySelectorAll('[data-theme-btn]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-theme-btn')===cur())})}document.querySelectorAll('[data-theme-btn]').forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-theme-btn');document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('hl-explorer-hub-theme',t)}catch(e){}paint();})});paint();})();</script></body></html>
