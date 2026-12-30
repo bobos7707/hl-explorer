@@ -166,7 +166,7 @@ tr.total-row td,tr.exist-total td{background:color-mix(in srgb,var(--acc,#0052cc
 tr.total-row .sub,tr.exist-total .sub{display:block;color:var(--mut);font-size:11px;font-weight:600}
 </style></head><body><div class="topbar"><div class="topbar-in"><span class="bobos-logo"><span class="bobos-big"><span class="bobos-grad">BOBOS</span><span class="bobos-slash">/</span></span><span class="bobos-under"><span class="bobos-line"></span><span class="bobos-sys2">SYSTEMS</span></span></span><span class="sp"></span><a href="https://bobos7707.github.io/bobos-hub/">BOBOS Hub</a><span class="theme-seg" role="group" aria-label="화면 모드"><button type="button" data-theme-btn="light">라이트</button><button type="button" data-theme-btn="dark">다크</button><button type="button" data-theme-btn="system">시스템</button></span></div></div><div class="wrap">
 <section class="hero"><div class="eyebrow">HYPERLIQUID · WALLET EXPLORER</div><h1>하리 지갑 탐색기</h1>
-<div class="sub">하이퍼리퀴드 리더보드 스크리닝 후보를 우리 판정 기준(건당 수익률·앞/뒤 절반·보유시간·승률)으로 필터링 · 2026-12-22 스크리닝 · 과거 성적으로 고른 생존자 편향 있음, 전방 섀도우 검증 전 실매매 근거 아님 · 후보 데이터 최종 업데이트 2026-12-30 13:47 (4시간마다 자동 갱신) · 최근거래·승률 1/7/14/30일도 같은 회차 수집 기준 — 최근거래는 마지막 체결 시점과 최근 7일 체결 건수, 승률은 청산 체결 기준이고 괄호는 청산 건수, 총이익은 건당 $100 고정</div><div class="updated">최종 업데이트 <b>2026-12-30 16:35</b> · 장부 2026-12-30 16:35 · 공개 스냅샷 · 자동 갱신</div></section>
+<div class="sub">하이퍼리퀴드 리더보드 스크리닝 후보를 우리 판정 기준(건당 수익률·앞/뒤 절반·보유시간·승률)으로 필터링 · 2026-12-22 스크리닝 · 과거 성적으로 고른 생존자 편향 있음, 전방 섀도우 검증 전 실매매 근거 아님 · 후보 데이터 최종 업데이트 2026-12-30 13:47 (4시간마다 자동 갱신) · 최근거래·승률 1/7/14/30일도 같은 회차 수집 기준 — 최근거래는 마지막 체결 시점과 최근 7일 체결 건수, 승률은 청산 체결 기준이고 괄호는 청산 건수, 총이익은 건당 $100 고정</div><div class="updated">최종 업데이트 <b>2026-12-30 16:37</b> · 장부 2026-12-30 16:37 · 공개 스냅샷 · 자동 갱신</div></section>
 <div class="note"><b>2026-12-23 추가 조사</b><br>통과 29개를 모두 체결까지 확인했습니다. 추적 후보 12개, 보류 10개, 제외 의견 7개입니다. 추적 장부에는 그중 7개를 담았습니다. 표본 부족으로 미통과였던 스윙 지갑 13개도 체결로 다시 계산해 3개를 더 담았습니다(장부 총 10개). 의견은 통과 기준과 별개이고, 가상 추적을 해볼 만하다는 뜻이지 실매매 근거가 아닙니다.</div>
 <div class="kpis" id="kpis"></div>
 <div class="tabs"><button id="tabAll" title="모든 섀도우 한 표 — 판정 전 중간 현황">📊 종합섀도우</button><button id="tabPredDream" title="폴리마켓 예측 드림팀 5명 섀도우 전용 탭">🏆 예측드림</button> <!-- 2026-12-30 카리나: 종합섀도우 옆 예측드림 탭 --><button id="tabDream" title="Best of Best 5명 전용 탭">🏆 드림팀</button><button id="tabCand">스크리닝 후보</button><button id="tabExist">기존 18개</button><button id="tabLive">추적 장부</button><button id="tabTop10" class="on">🏆 TOP10 섀도우</button> <!-- 2026-12-28 카리나: 새로고침 기본 탭 TOP10 --><button id="tabPassAll">🟢 통과 전체 섀도우</button><button id="tabProp">🧪 제안 필터</button><button id="tabBt">📜 백테 기록</button><button id="tabPred" title="폴리마켓 카테고리별 전문지갑 — 확정 시장 성적 + 현재 베팅 (신호용, 카피 매매 아님)">🔮 예측시장</button><span style="margin-left:auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap"><label style="color:var(--mut);font-size:12px" title="지갑 닉네임 표시 방식: 유형(속도+방향+배지)으로 만든 닉네임을 주소와 함께/닉네임만/주소만 중 선택. 선택은 이 브라우저에 저장됩니다">닉네임 <select id="nickMode" title="닉네임 표시 방식 선택 (저장됨)"><option value="both">닉네임+주소</option><option value="nick">닉네임만</option><option value="addr">주소만</option></select></label><button id="btnRefresh" type="button" title="현재 탭 데이터를 다시 불러옵니다 (섀도우 탭은 장부 JSON 재조회, 후보 탭은 페이지 새로고침 후 탭 유지)">🔄 새로고침</button></span></div>
@@ -1220,12 +1220,24 @@ const predPrice=v=>v==null||!isFinite(v)?'–':Number(v).toFixed(3);
 const predWhen=v=>escHtml(String(v||'–').replace('T',' ').slice(0,16));
 const predMemberName=m=>(m.name&&!/^0x[0-9a-fA-F]{20,}/.test(m.name))?m.name:short(m.wallet||'');
 const predMemberCat=m=>m.category_ko||predCatKo(m.category);
+/* 2026-12-30 카리나: 지갑별 섀도우 손익 집계 — pred_shadow 장부 open/closed를 지갑 주소로 합산.
+   지갑 누적 실현수익(본인 과거)과 구분되는 우리 가상 $100 섀도우 손익이다. */
+function predShadowByWallet(){
+ const sh=(PRED_SHADOW&&PRED_SHADOW.shadow)||{},map=new Map();
+ const get=w=>{const k=String(w||'').toLowerCase();if(!map.has(k))map.set(k,{real:0,unreal:0,closed:0,open:0});return map.get(k)};
+ (sh.closed||[]).forEach(x=>{const a=get(x.wallet);a.real+=Number(x.pnl)||0;a.closed++});
+ (sh.open||[]).forEach(x=>{const a=get(x.wallet);a.unreal+=Number(x.unrealized_pnl)||0;a.open++});
+ return map;
+}
 function predDreamTotalRow(ms,filtered){
  const hit=wAvg(ms,x=>x.hit_rate_profit,x=>x.resolved_markets);
  const entry=wAvg(ms,x=>x.avg_entry_price,x=>x.resolved_markets);
  const pnl=sumBy(ms,x=>x.realized_pnl_resolved);
  const score=wAvg(ms,x=>x.score,()=>1);
- return `<tr class="total-row" title="${filtered?'필터 적용 · ':''}표시된 ${ms.length}명 합산 · 적중률·평균 진입가는 확정 시장 수 가중평균 · 점수는 단순 평균"><td style="text-align:left">합계${filtered?` <span style="color:var(--mut);font-size:11px">필터 ${ms.length}행 기준</span>`:''}</td><td>${fmtN(ms.length)}명</td><td>–</td><td>${fmtN(sumBy(ms,x=>x.resolved_markets))}개</td><td>${predPct(hit)}</td><td class="${cls(pnl)}"><b>${fmt$(pnl)}</b></td><td>${predPrice(entry)}</td><td>${score==null?'–':score.toFixed(1)}</td></tr>`;
+ const _sbw=predShadowByWallet(),_sa=ms.map(w=>_sbw.get(String(w.wallet||'').toLowerCase())||{real:0,unreal:0,closed:0,open:0});
+ const shReal=sumBy(_sa,x=>x.real),shUnreal=sumBy(_sa,x=>x.unreal),shTotal=shReal+shUnreal;
+ const shClosed=sumBy(_sa,x=>x.closed),shOpen=sumBy(_sa,x=>x.open);
+ return `<tr class="total-row" title="${filtered?'필터 적용 · ':''}표시된 ${ms.length}명 합산 · 적중률·평균 진입가는 확정 시장 수 가중평균 · 점수는 단순 평균"><td style="text-align:left">합계${filtered?` <span style="color:var(--mut);font-size:11px">필터 ${ms.length}행 기준</span>`:''}</td><td>${fmtN(ms.length)}명</td><td>–</td><td>${fmtN(sumBy(ms,x=>x.resolved_markets))}개</td><td>${predPct(hit)}</td><td class="${cls(pnl)}"><b>${fmt$(pnl)}</b></td><td class="${cls(shTotal)}" title="우리 섀도우 손익 합계 (실현 ${fmt$(shReal)} · 미실현 ${fmt$(shUnreal)}) — 종합섀도우 예측 행 총이익과 같은 장부"><b>${fmt$(shTotal)}</b><br><span style="color:var(--mut);font-size:11px">실현 ${fmt$(shReal)}·미실현 ${fmt$(shUnreal)}</span></td><td title="섀도우 청산/보유 건수 합계">${fmtN(shClosed)}청산·${fmtN(shOpen)}보유</td><td>${predPrice(entry)}</td><td>${score==null?'–':score.toFixed(1)}</td></tr>`;
 }
 function predOpenTotalRow(rows,filtered){
  const notional=sumBy(rows,x=>x.notional),unreal=sumBy(rows,x=>x.unrealized_pnl);
@@ -1244,14 +1256,19 @@ function predDreamHtml(){
  const totalPnl=sh.total_pnl!=null?sh.total_pnl:((sh.realized_pnl||0)+(sh.unrealized_pnl||0));
  const closedN=sh.total_closed!=null?sh.total_closed:closed.length;
  const openN=sh.total_open!=null?sh.total_open:open.length;
+ const _sbw2=predShadowByWallet();
  const memberRows=members.map((w,i)=>{
   const badges=predBadges(w);
+  const sa=_sbw2.get(String(w.wallet||'').toLowerCase())||{real:0,unreal:0,closed:0,open:0};
+  const saTotal=sa.real+sa.unreal;
   const search=escHtml((w.name||'')+' '+(w.wallet||'')+' '+predMemberCat(w));
   return `<tr data-addr="${escHtml(w.wallet||'')}" data-sf-speed="${escHtml(predMemberCat(w))}" data-sf-dir="${predHitType(w)}" data-sf-badges="${escHtml(badges.join(','))}" data-search="${search}">`
    +`<td><span class="rankb${i<3?' r'+(i+1):''}">${i+1}</span></td>`
    +`<td style="text-align:left;white-space:normal"><a href="https://polymarket.com/profile/${escHtml(w.wallet||'')}" target="_blank" rel="noopener"><b>${escHtml(predMemberName(w))}</b></a> <span style="display:inline-block;padding:1px 7px;border-radius:12px;background:linear-gradient(90deg,#7c3aed,#ec4899);color:#fff;font-size:11px;font-weight:700;white-space:nowrap">🏆예측드림팀</span>${badges.filter(b=>b!=='🏆예측드림팀').map(b=>` <span style="display:inline-block;padding:1px 7px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:11px;font-weight:700;white-space:nowrap">${b}</span>`).join('')}<br><span class="mono" style="color:var(--mut);font-size:11px">${escHtml(short(w.wallet||''))}</span></td>`
    +`<td>${escHtml(predMemberCat(w))}</td><td>${fmtN(w.resolved_markets)}개</td><td>${predPct(w.hit_rate_profit)}</td>`
-   +`<td class="${cls(w.realized_pnl_resolved)}">${fmt$(w.realized_pnl_resolved)}</td><td>${predPrice(w.avg_entry_price)}</td>`
+   +`<td class="${cls(w.realized_pnl_resolved)}">${fmt$(w.realized_pnl_resolved)}</td>`
+   +`<td class="${cls(saTotal)}" title="이 지갑을 따라간 우리 섀도우 손익 (가상 $100 고정, 실현 ${fmt$(sa.real)} · 미실현 ${fmt$(sa.unreal)})"><b>${fmt$(saTotal)}</b><br><span style="color:var(--mut);font-size:11px">실현 ${fmt$(sa.real)}·미실현 ${fmt$(sa.unreal)}</span></td>`
+   +`<td title="이 지갑 섀도우 청산/보유 건수">${fmtN(sa.closed)}청산·${fmtN(sa.open)}보유</td><td>${predPrice(w.avg_entry_price)}</td>`
    +`<td>${w.score==null?'–':Number(w.score).toFixed(1)}</td></tr>`;
  }).join('');
  const nameOf=x=>x.name||predMemberName(members.find(mm=>String(mm.wallet||'').toLowerCase()===String(x.wallet||'').toLowerCase())||{wallet:x.wallet});
@@ -1281,8 +1298,8 @@ function predDreamHtml(){
   +`<div style="background:var(--card);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:12px;padding:12px"><span style="color:var(--mut);font-size:12px;font-weight:700">보유</span><b style="display:block;font-size:24px;line-height:1.2">${fmtN(openN)}건</b><span style="color:var(--mut);font-size:12px">가상 $100 고정</span></div>`
   +`<div style="background:var(--card);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:12px;padding:12px"><span style="color:var(--mut);font-size:12px;font-weight:700">총손익</span><b class="${cls(totalPnl)}" style="display:block;font-size:24px;line-height:1.2">${fmt$(totalPnl)}</b><span style="color:var(--mut);font-size:12px">실현 ${fmt$(sh.realized_pnl)} · 미실현 ${fmt$(sh.unrealized_pnl)}</span></div></div>`;
  return _hero+`<div class="note" style="margin:18px 0 12px"><b>🏆 예측 드림팀 (Best of Best) 섀도우</b> · 시작 ${predWhen(sh.started_at)} · 갱신 ${predWhen(sh.updated_at||m.generated_at_kst)} · <b>청산 ${fmtN(closedN)}/${fmtN(sh.judgment_min_closed||50)}건</b> · 보유 ${fmtN(openN)}건 · 총손익 <b class="${cls(totalPnl)}">${fmt$(totalPnl)}</b> (실현 ${fmt$(sh.realized_pnl)} · 미실현 ${fmt$(sh.unrealized_pnl)}) · 건당 ${sh.per_trade_pct==null?'–':fmtP(sh.per_trade_pct)}<br>`
-  +`<span style="color:var(--mut)">왜·무슨 의미: 카테고리 전문지갑 중 엄선한 ${fmtN(members.length)}명의 새 베팅을 가상 장부로 따라가는 전방 섀도우입니다. <b>판정 전(청산 50건) 성적 인용 금지, 중간 현황</b>이며 실매매 근거가 아닙니다. 아래 표의 <b>지갑 누적 실현수익</b>은 지갑 본인이 과거에 번 돈이라 <b>우리 섀도우 손익이 아닙니다</b> — 섀도우 손익은 상단 카드 총손익으로 보세요.${m.criteria?` 선정 기준: ${escHtml(m.criteria)}`:''}${predExclNote}${m.judgment?` 판정: ${escHtml(m.judgment)}`:''}${m.shadow_rules?` 섀도우 규칙: ${escHtml(m.shadow_rules)}`:''} 감지는 <b>10분 폴링</b>이라 지갑이 산 뒤 최대 그만큼 늦게 잡히고, 우리 진입가는 감지 시점 가격이라 지갑 평균가와 다를 수 있습니다(늦게 사서 비싸게 산 정도만큼 성적이 깎임).${limits?` 한계: ${limits}`:''}</span></div>`
-  +`<div style="overflow-x:auto"><table id="predDreamTbl" class="t-top10" style="width:100%"><tr><th>순위</th><th style="text-align:left">지갑</th><th>카테고리</th><th>확정 시장</th><th>적중률</th><th title="지갑 본인의 누적 실현수익 — 우리 섀도우 손익이 아닙니다">지갑 누적 실현수익</th><th>평균 진입가</th><th>점수</th></tr>`
+  +`<span style="color:var(--mut)">왜·무슨 의미: 카테고리 전문지갑 중 엄선한 ${fmtN(members.length)}명의 새 베팅을 가상 장부로 따라가는 전방 섀도우입니다. <b>판정 전(청산 50건) 성적 인용 금지, 중간 현황</b>이며 실매매 근거가 아닙니다. 아래 표의 <b>지갑 누적 실현수익</b>은 지갑 본인이 과거에 번 돈이라 <b>우리 섀도우 손익이 아닙니다</b> — 섀도우 손익은 표의 <b>섀도우 손익</b> 열(지갑별)과 상단 카드 총손익으로 보세요.${m.criteria?` 선정 기준: ${escHtml(m.criteria)}`:''}${predExclNote}${m.judgment?` 판정: ${escHtml(m.judgment)}`:''}${m.shadow_rules?` 섀도우 규칙: ${escHtml(m.shadow_rules)}`:''} 감지는 <b>10분 폴링</b>이라 지갑이 산 뒤 최대 그만큼 늦게 잡히고, 우리 진입가는 감지 시점 가격이라 지갑 평균가와 다를 수 있습니다(늦게 사서 비싸게 산 정도만큼 성적이 깎임).${limits?` 한계: ${limits}`:''}</span></div>`
+  +`<div style="overflow-x:auto"><table id="predDreamTbl" class="t-top10" style="width:100%"><tr><th>순위</th><th style="text-align:left">지갑</th><th>카테고리</th><th>확정 시장</th><th>적중률</th><th title="지갑 본인의 누적 실현수익 — 우리 섀도우 손익이 아닙니다">지갑 누적 실현수익</th><th title="이 지갑을 따라간 우리 가상 $100 섀도우 손익 (실현+미실현) — 지갑 누적 실현수익과 별개">섀도우 손익</th><th title="이 지갑 섀도우 청산/보유 건수">섀도우 청산·보유</th><th>평균 진입가</th><th>점수</th></tr>`
   +predDreamTotalRow(members,false)+memberRows+'</table></div>'
   +`<div class="note" style="margin:18px 0 12px"><b>섀도우 보유 포지션</b> · ${fmtN(openN)}건 · 청산 ${fmtN(closedN)}/${fmtN(sh.judgment_min_closed||50)}건 · 총손익 <b class="${cls(totalPnl)}">${fmt$(totalPnl)}</b><br><span style="color:var(--mut)">미확정 베팅이라 아직 성적에 안 들어갑니다. 현재가는 마지막 조회 기준이고, 유동성·청산 가능성은 검증되지 않았습니다.</span></div>`
   +(open.length?`<div style="overflow-x:auto"><table id="predOpenTbl" class="t-top10" style="width:100%"><tr><th style="text-align:left">지갑</th><th style="text-align:left">시장</th><th>우리 진입가</th><th>지갑 평균가</th><th>현재가</th><th>금액</th><th>미실현</th><th>감지</th></tr>`
