@@ -166,10 +166,10 @@ tr.total-row td,tr.exist-total td{background:color-mix(in srgb,var(--acc,#0052cc
 tr.total-row .sub,tr.exist-total .sub{display:block;color:var(--mut);font-size:11px;font-weight:600}
 </style></head><body><div class="topbar"><div class="topbar-in"><span class="bobos-logo"><span class="bobos-big"><span class="bobos-grad">BOBOS</span><span class="bobos-slash">/</span></span><span class="bobos-under"><span class="bobos-line"></span><span class="bobos-sys2">SYSTEMS</span></span></span><span class="sp"></span><a href="https://bobos7707.github.io/bobos-hub/">BOBOS Hub</a><span class="theme-seg" role="group" aria-label="화면 모드"><button type="button" data-theme-btn="light">라이트</button><button type="button" data-theme-btn="dark">다크</button><button type="button" data-theme-btn="system">시스템</button></span></div></div><div class="wrap">
 <section class="hero"><div class="eyebrow">HYPERLIQUID · WALLET EXPLORER</div><h1>하리 지갑 탐색기</h1>
-<div class="sub">하이퍼리퀴드 리더보드 스크리닝 후보를 우리 판정 기준(건당 수익률·앞/뒤 절반·보유시간·승률)으로 필터링 · 2026-12-22 스크리닝 · 과거 성적으로 고른 생존자 편향 있음, 전방 섀도우 검증 전 실매매 근거 아님 · 후보 데이터 최종 업데이트 2026-12-30 05:39 (4시간마다 자동 갱신) · 최근거래·승률 1/7/14/30일도 같은 회차 수집 기준 — 최근거래는 마지막 체결 시점과 최근 7일 체결 건수, 승률은 청산 체결 기준이고 괄호는 청산 건수, 총이익은 건당 $100 고정</div><div class="updated">최종 업데이트 <b>2026-12-30 09:09</b> · 장부 2026-12-30 09:09 · 공개 스냅샷 · 자동 갱신</div></section>
+<div class="sub">하이퍼리퀴드 리더보드 스크리닝 후보를 우리 판정 기준(건당 수익률·앞/뒤 절반·보유시간·승률)으로 필터링 · 2026-12-22 스크리닝 · 과거 성적으로 고른 생존자 편향 있음, 전방 섀도우 검증 전 실매매 근거 아님 · 후보 데이터 최종 업데이트 2026-12-30 05:39 (4시간마다 자동 갱신) · 최근거래·승률 1/7/14/30일도 같은 회차 수집 기준 — 최근거래는 마지막 체결 시점과 최근 7일 체결 건수, 승률은 청산 체결 기준이고 괄호는 청산 건수, 총이익은 건당 $100 고정</div><div class="updated">최종 업데이트 <b>2026-12-30 09:13</b> · 장부 2026-12-30 09:12 · 공개 스냅샷 · 자동 갱신</div></section>
 <div class="note"><b>2026-12-23 추가 조사</b><br>통과 29개를 모두 체결까지 확인했습니다. 추적 후보 12개, 보류 10개, 제외 의견 7개입니다. 추적 장부에는 그중 7개를 담았습니다. 표본 부족으로 미통과였던 스윙 지갑 13개도 체결로 다시 계산해 3개를 더 담았습니다(장부 총 10개). 의견은 통과 기준과 별개이고, 가상 추적을 해볼 만하다는 뜻이지 실매매 근거가 아닙니다.</div>
 <div class="kpis" id="kpis"></div>
-<div class="tabs"><button id="tabAll" title="모든 섀도우 한 표 — 판정 전 중간 현황">📊 종합</button><button id="tabDream" title="Best of Best 5명 전용 탭">🏆 드림팀</button><button id="tabCand">스크리닝 후보</button><button id="tabExist">기존 18개</button><button id="tabLive">추적 장부</button><button id="tabTop10" class="on">🏆 TOP10 섀도우</button> <!-- 2026-12-28 카리나: 새로고침 기본 탭 TOP10 --><button id="tabPassAll">🟢 통과 전체 섀도우</button><button id="tabProp">🧪 제안 필터</button><button id="tabBt">📜 백테 기록</button><button id="tabPred" title="폴리마켓 카테고리별 전문지갑 — 확정 시장 성적 + 현재 베팅 (신호용, 카피 매매 아님)">🔮 예측시장</button><span style="margin-left:auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap"><label style="color:var(--mut);font-size:12px" title="지갑 닉네임 표시 방식: 유형(속도+방향+배지)으로 만든 닉네임을 주소와 함께/닉네임만/주소만 중 선택. 선택은 이 브라우저에 저장됩니다">닉네임 <select id="nickMode" title="닉네임 표시 방식 선택 (저장됨)"><option value="both">닉네임+주소</option><option value="nick">닉네임만</option><option value="addr">주소만</option></select></label><button id="btnRefresh" type="button" title="현재 탭 데이터를 다시 불러옵니다 (섀도우 탭은 장부 JSON 재조회, 후보 탭은 페이지 새로고침 후 탭 유지)">🔄 새로고침</button></span></div>
+<div class="tabs"><button id="tabAll" title="모든 섀도우 한 표 — 판정 전 중간 현황">📊 종합섀도우</button><button id="tabDream" title="Best of Best 5명 전용 탭">🏆 드림팀</button><button id="tabCand">스크리닝 후보</button><button id="tabExist">기존 18개</button><button id="tabLive">추적 장부</button><button id="tabTop10" class="on">🏆 TOP10 섀도우</button> <!-- 2026-12-28 카리나: 새로고침 기본 탭 TOP10 --><button id="tabPassAll">🟢 통과 전체 섀도우</button><button id="tabProp">🧪 제안 필터</button><button id="tabBt">📜 백테 기록</button><button id="tabPred" title="폴리마켓 카테고리별 전문지갑 — 확정 시장 성적 + 현재 베팅 (신호용, 카피 매매 아님)">🔮 예측시장</button><span style="margin-left:auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap"><label style="color:var(--mut);font-size:12px" title="지갑 닉네임 표시 방식: 유형(속도+방향+배지)으로 만든 닉네임을 주소와 함께/닉네임만/주소만 중 선택. 선택은 이 브라우저에 저장됩니다">닉네임 <select id="nickMode" title="닉네임 표시 방식 선택 (저장됨)"><option value="both">닉네임+주소</option><option value="nick">닉네임만</option><option value="addr">주소만</option></select></label><button id="btnRefresh" type="button" title="현재 탭 데이터를 다시 불러옵니다 (섀도우 탭은 장부 JSON 재조회, 후보 탭은 페이지 새로고침 후 탭 유지)">🔄 새로고침</button></span></div>
 <div class="filters" id="filters">
 <label>티어 <select id="fTier"><option value="">전체</option><option value="swing">스윙</option><option value="scalper">스캘퍼</option></select></label>
 <label>의견 <select id="fOp"><option value="">전체</option><option value="track">추적 후보</option><option value="hold">보류</option><option value="drop">제외 의견</option><option value="top10">🏆 TOP10</option><option value="exist">🐋 기존 18개</option></select></label>
@@ -530,10 +530,10 @@ function render(){
  const pp=document.getElementById('propPanel');if(pp)pp.style.display=tab==='prop'?'block':'none';const bp=document.getElementById('btPanel');if(bp)bp.style.display=tab==='bt'?'block':'none'; /* 2026-12-29 카리나 제안 필터 */
  const psd=document.getElementById('propshadows');if(psd&&tab!=='top10')psd.style.display='none'; /* 2026-12-29 카리나 */
  if(tab!=='top10')['groupsums','sizedbooks'].forEach(i=>{const e=document.getElementById(i);if(e)e.style.display='none'}); /* 2026-12-30 Claude: 다른 탭에 남지 않게 */
- $('tbl').style.display=(tab==='prop'||tab==='bt'||tab==='dream'||tab==='pred'||tab==='all')?'none':''; /* 2026-12-30 카리나 종합 탭 */
+ $('tbl').style.display=(tab==='prop'||tab==='bt'||tab==='dream'||tab==='pred'||tab==='all')?'none':''; /* 2026-12-30 카리나 종합섀도우 탭 */
  const _dd=document.getElementById('dreamteam');if(_dd&&tab!=='dream')_dd.style.display='none';
  const _pm=document.getElementById('predmarket');if(_pm&&tab!=='pred')_pm.style.display='none'; /* 2026-12-30 카리나 예측시장 */
-  const _al=document.getElementById('allshadows');if(_al&&tab!=='all')_al.style.display='none'; /* 2026-12-30 카리나 종합 탭 */
+  const _al=document.getElementById('allshadows');if(_al&&tab!=='all')_al.style.display='none'; /* 2026-12-30 카리나 종합섀도우 탭 */
   if(tab==='all'){$('filters').style.display='none';$('live').style.display='none';const _tp0=document.getElementById('top10pass');if(_tp0)_tp0.style.display='none';const _ts0=document.getElementById('top10settings');if(_ts0)_ts0.style.display='none';renderAll();return}
  if(tab==='dream'){$('filters').style.display='none';$('live').style.display='none';const _tp=document.getElementById('top10pass');if(_tp)_tp.style.display='none';renderDream();return}
  if(tab==='pred'){$('filters').style.display='none';$('live').style.display='none';const _tp2=document.getElementById('top10pass');if(_tp2)_tp2.style.display='none';const _ts=document.getElementById('top10settings');if(_ts)_ts.style.display='none';renderPred();return} /* 2026-12-30 카리나 예측시장 */
@@ -743,7 +743,7 @@ async function renderLive(){
  document.querySelectorAll('tr.row').forEach(tr=>tr.onclick=()=>detail(tr.dataset.addr,d.wallets.find(w=>w.addr===tr.dataset.addr),{row:tr}));
  if(detailAddr){const w=d.wallets.find(w=>w.addr===detailAddr);if(w)detail(detailAddr,w,{noScroll:true});}
 }
-setInterval(()=>{loadTop10();if(tab==='live')renderLive();if(tab==='top10')renderTop10();if(tab==='dream')renderDream();if(tab==='passall')renderPassAll();if(tab==='exist')renderExistShadow();if(tab==='all')renderAll()},60000); /* 2026-12-30 카리나 종합 탭 */  /* 2026-12-27 카리나 */
+setInterval(()=>{loadTop10();if(tab==='live')renderLive();if(tab==='top10')renderTop10();if(tab==='dream')renderDream();if(tab==='passall')renderPassAll();if(tab==='exist')renderExistShadow();if(tab==='all')renderAll()},60000); /* 2026-12-30 카리나 종합섀도우 탭 */  /* 2026-12-27 카리나 */
 function ago(ms){const h=(Date.now()-ms)/3600e3;return h<1?Math.max(1,Math.round(h*60))+'분 전':h<48?h.toFixed(1)+'시간 전':(h/24).toFixed(1)+'일 전'}
 const ALLPNL=new Map(DATA.cand.map(x=>[x.addr.toLowerCase(),x.all_pnl]));
 let T10SORT={dir:0},T10PSORT={dir:0},T10ASORT={dir:0};  /* 2026-12-27 카리나: 통과 전체 총수익 정렬 */
@@ -1134,7 +1134,7 @@ function predTotalRow(ws,filtered){
 
 /* 2026-12-30 카리나: 🏆 예측 드림팀 섀도우 (pred_shadow.json, 부모 백엔드 배포 예정).
    파일이 아직 없으면 "섀도우 준비 중"으로 fail-open — 카테고리 표는 그대로 동작한다.
-   멤버 배지·드림팀 표·보유/청산 표·종합 탭 예측 행이 이 로더를 공유한다. 표시만, 선정·장부 무변경. */
+   멤버 배지·드림팀 표·보유/청산 표·종합섀도우 탭 예측 행이 이 로더를 공유한다. 표시만, 선정·장부 무변경. */
 let PRED_SHADOW=null,PRED_SHADOW_TRIED=false;
 let PRED_DREAM_SET=new Set();
 async function loadPredShadow(force){
@@ -1391,7 +1391,7 @@ async function renderGroupSums(){
  +'</table></div>';
 }
 
-/* 2026-12-30 카리나: 📊 종합 탭 — 모든 섀도우 한 표.
+/* 2026-12-30 카리나: 📊 종합섀도우 탭 — 모든 섀도우 한 표.
    HL 행 계산은 기존 표와 동일: 총이익=Σ(실현+미실현), 건당=지갑 per_trade를 청산 건수로 가중평균
    (renderPropShadows·renderGroupSums와 같은 방식). 그룹합산 행은 renderGroupSums 로직 재사용
    (통과전체 티어 분할 + 추적후보 합계, 독립 섀도우 아님). 예측 행은 pred_shadow.json,
@@ -1464,7 +1464,7 @@ async function renderAll(){
    +`<td>${r.open>0?'<span class="blink-dot" title="보유 중"></span>':''}${fmtN(r.open)}건</td>`
    +`<td>${escHtml(String(r.updated||'-').replace('T',' ').slice(5,16))}</td></tr>`;
  }).join('');
- ad.innerHTML=`<div class="note" style="margin:18px 0 12px"><b>📊 종합 — 모든 섀도우 한 표</b><br><span style="color:var(--mut)">왜·무슨 의미: 흩어진 섀도우 장부를 한자리에서 보는 현황판입니다. <b>판정 전(청산 50건) 성적 인용 금지, 중간 현황</b>이며 실매매 근거가 아닙니다. 장부마다 시작일·멤버·기준이 달라 행끼리 성적 비교는 안 되고, 멤버가 겹치는 장부가 많아 합계 행은 중복 포함 단순 합산입니다. 그룹합산 행(*)은 독립 섀도우가 아니라 통과전체·추적 장부를 나눈 분할 집계라 판정은 원 장부 전체 기준입니다. 건당은 지갑별 건당%를 청산 건수로 가중평균한 기존 표 방식, 총이익은 실현+미실현 합계입니다. 행을 클릭하면 해당 탭으로 이동합니다(제안 4개는 TOP10 탭 아래, 예측은 예측시장 탭).</span></div>`
+ ad.innerHTML=`<div class="note" style="margin:18px 0 12px"><b>📊 종합섀도우 — 모든 섀도우 한 표</b><br><span style="color:var(--mut)">왜·무슨 의미: 흩어진 섀도우 장부를 한자리에서 보는 현황판입니다. <b>판정 전(청산 50건) 성적 인용 금지, 중간 현황</b>이며 실매매 근거가 아닙니다. 장부마다 시작일·멤버·기준이 달라 행끼리 성적 비교는 안 되고, 멤버가 겹치는 장부가 많아 합계 행은 중복 포함 단순 합산입니다. 그룹합산 행(*)은 독립 섀도우가 아니라 통과전체·추적 장부를 나눈 분할 집계라 판정은 원 장부 전체 기준입니다. 건당은 지갑별 건당%를 청산 건수로 가중평균한 기존 표 방식, 총이익은 실현+미실현 합계입니다. 행을 클릭하면 해당 탭으로 이동합니다(제안 4개는 TOP10 탭 아래, 예측은 예측시장 탭).</span></div>`
   +'<div style="overflow-x:auto"><table id="allTbl" class="t-top10" style="width:100%"><tr><th style="text-align:left">섀도우</th><th>청산건수</th><th>판정진행</th><th>건당%</th><th>총이익</th><th>보유</th><th>갱신</th></tr>'
   +allTotalRow(rows,false)+body+'</table></div>';
  ad.querySelectorAll('tr[data-go]').forEach(tr=>tr.onclick=()=>{const b=$(TABS[tr.dataset.go]);if(b)b.click()});
@@ -1645,7 +1645,7 @@ function renderExist(){
  $('tbl').innerHTML=h;
  document.querySelectorAll('tr.row').forEach(tr=>tr.onclick=()=>{if(!tr.dataset.addr)return;detail(tr.dataset.addr,r.find(x=>x.name===tr.dataset.name),{row:tr});});loadExistOpen();renderExistShadow();  /* 2026-12-27 카리나: 기존 18개 섀도우 현황 */
 }
-const TABS={all:'tabAll',dream:'tabDream', /* 2026-12-30 카리나 종합 탭 */cand:'tabCand',exist:'tabExist',live:'tabLive',top10:'tabTop10',passall:'tabPassAll',prop:'tabProp',bt:'tabBt',pred:'tabPred'}; /* 2026-12-30 카리나 예측시장 */  /* 2026-12-27 카리나 */
+const TABS={all:'tabAll',dream:'tabDream', /* 2026-12-30 카리나 종합섀도우 탭 */cand:'tabCand',exist:'tabExist',live:'tabLive',top10:'tabTop10',passall:'tabPassAll',prop:'tabProp',bt:'tabBt',pred:'tabPred'}; /* 2026-12-30 카리나 예측시장 */  /* 2026-12-27 카리나 */
 Object.entries(TABS).forEach(([k,id])=>$(id).onclick=()=>{tab=k;closeDetail();const pd=document.getElementById('top10pass');if(pd&&k!=='top10')pd.style.display='none';const ed=document.getElementById('existshadow');if(ed&&k!=='exist')ed.style.display='none';  /* 2026-12-27 카리나 */Object.values(TABS).forEach(t=>$(t).classList.toggle('on',t===id));render()});
 ['fTier','fOp','fPass','fStar','fAcct','fHold','fWr','fRet','fN','fQ'].forEach(id=>$(id).addEventListener('input',render));
 $('btnSettings').onclick=()=>{const el=$('settings');el.style.display=el.style.display==='block'?'none':'block'};
@@ -1660,7 +1660,7 @@ syncSettingsInputs();applyScreen();
  if(btn)btn.onclick=async()=>{
   if(btn.disabled)return;btn.disabled=true;const old=btn.textContent;btn.textContent='⏳ 새로고침 중…';
   try{
-   if(tab==='all'){PRED_SHADOW=null;PRED_SHADOW_TRIED=false;await renderAll();} /* 2026-12-30 카리나 종합 탭 */
+   if(tab==='all'){PRED_SHADOW=null;PRED_SHADOW_TRIED=false;await renderAll();} /* 2026-12-30 카리나 종합섀도우 탭 */
     else if(tab==='dream'){await renderDream();}
    else if(tab==='top10'){await loadTop10();await renderTop10();await renderTop10Pass();}
    else if(tab==='passall'){await renderPassAll();}
@@ -1964,5 +1964,5 @@ syncSettingsInputs();applyScreen();
 
 render();loadTop10();
 /* 2026-12-29 카리나: #prop 해시로 제안 필터 탭 바로 열기 */
-if(location.hash==='#all')$('tabAll').click(); /* 2026-12-30 카리나 종합 탭 */ if(location.hash==='#dream')$('tabDream').click();if(location.hash==='#prop')$('tabProp').click();if(location.hash==='#bt')$('tabBt').click();if(location.hash==='#pred')$('tabPred').click(); /* 2026-12-30 카리나 예측시장 */
+if(location.hash==='#all')$('tabAll').click(); /* 2026-12-30 카리나 종합섀도우 탭 */ if(location.hash==='#dream')$('tabDream').click();if(location.hash==='#prop')$('tabProp').click();if(location.hash==='#bt')$('tabBt').click();if(location.hash==='#pred')$('tabPred').click(); /* 2026-12-30 카리나 예측시장 */
 </script><script>(function(){function cur(){return document.documentElement.getAttribute('data-theme')||'system'}function paint(){document.querySelectorAll('[data-theme-btn]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-theme-btn')===cur())})}document.querySelectorAll('[data-theme-btn]').forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-theme-btn');document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('hl-explorer-hub-theme',t)}catch(e){}paint();})});paint();})();</script></body></html>
